@@ -237,6 +237,35 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+### @emnapi/core@1.11.2
+Packages (3): @emnapi/core@1.11.2, @emnapi/runtime@1.11.2, @emnapi/wasi-threads@1.2.2
+
+License: MIT
+
+```text
+MIT License
+
+Copyright (c) 2021-present Toyobayashi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### @expo-google-fonts/material-symbols@0.4.48
 License: MIT AND Apache-2.0
 
@@ -464,7 +493,7 @@ SOFTWARE.
 ```
 
 ### @expo/sdk-runtime-versions@1.0.0
-Packages (72): @expo/sdk-runtime-versions@1.0.0, @expo/ui@57.0.26, @react-native/assets-registry@0.86.3, @react-native/babel-plugin-codegen@0.86.3, @react-native/babel-preset@0.86.3, @react-native/codegen@0.86.3, @react-native/community-cli-plugin@0.86.3, @react-native/debugger-shell@0.86.3, @react-native/dev-middleware@0.86.3, @react-native/gradle-plugin@0.86.3, @react-native/jest-preset@0.86.3, @react-native/js-polyfills@0.86.3, @react-native/metro-babel-transformer@0.86.3, @react-native/metro-config@0.86.3, @react-native/normalize-colors@0.74.89, @react-native/normalize-colors@0.86.3, @react-native/virtualized-lists@0.86.3, babel-plugin-react-compiler@1.0.0, bplist-parser@0.3.1, client-only@0.0.1, emoji-regex@8.0.0, expo-router@57.0.32, hermes-compiler@250829098.0.17, imurmurhash@0.1.4, jest-pnp-resolver@1.2.3, jimp-compact@0.16.1, jsesc@3.1.0, metro-babel-transformer@0.84.4, metro-babel-transformer@0.84.5, metro-cache-key@0.84.4, metro-cache-key@0.84.5, metro-cache@0.84.4, metro-cache@0.84.5, metro-config@0.84.4, metro-config@0.84.5, metro-core@0.84.4, metro-core@0.84.5, metro-file-map@0.84.4, metro-file-map@0.84.5, metro-minify-terser@0.84.4, metro-minify-terser@0.84.5, metro-resolver@0.84.4, metro-resolver@0.84.5, metro-runtime@0.84.4, metro-runtime@0.84.5, metro-source-map@0.84.4, metro-source-map@0.84.5, metro-symbolicate@0.84.4, metro-symbolicate@0.84.5, metro-transform-plugins@0.84.4, metro-transform-plugins@0.84.5, metro-transform-worker@0.84.4, metro-transform-worker@0.84.5, metro@0.84.4, metro@0.84.5, natural-compare@1.4.0, ob1@0.84.4, ob1@0.84.5, react-devtools-core@6.1.5, react-remove-scroll-bar@2.3.8, regenerate-unicode-properties@10.2.2, regenerate@1.4.2, regexpu-core@6.4.0, regjsgen@0.8.0, server-only@0.0.1, standard-navigation@0.0.5, structured-headers@0.4.1, tr46@0.0.3, unicode-canonical-property-names-ecmascript@2.0.1, unicode-match-property-ecmascript@2.0.0, unicode-match-property-value-ecmascript@2.2.1, unicode-property-aliases-ecmascript@2.2.0
+Packages (74): @expo/sdk-runtime-versions@1.0.0, @expo/ui@57.0.26, @napi-rs/wasm-runtime@1.2.2, @react-native/assets-registry@0.86.3, @react-native/babel-plugin-codegen@0.86.3, @react-native/babel-preset@0.86.3, @react-native/codegen@0.86.3, @react-native/community-cli-plugin@0.86.3, @react-native/debugger-shell@0.86.3, @react-native/dev-middleware@0.86.3, @react-native/gradle-plugin@0.86.3, @react-native/jest-preset@0.86.3, @react-native/js-polyfills@0.86.3, @react-native/metro-babel-transformer@0.86.3, @react-native/metro-config@0.86.3, @react-native/normalize-colors@0.74.89, @react-native/normalize-colors@0.86.3, @react-native/virtualized-lists@0.86.3, @tybys/wasm-util@0.10.3, babel-plugin-react-compiler@1.0.0, bplist-parser@0.3.1, client-only@0.0.1, emoji-regex@8.0.0, expo-router@57.0.32, hermes-compiler@250829098.0.17, imurmurhash@0.1.4, jest-pnp-resolver@1.2.3, jimp-compact@0.16.1, jsesc@3.1.0, metro-babel-transformer@0.84.4, metro-babel-transformer@0.84.5, metro-cache-key@0.84.4, metro-cache-key@0.84.5, metro-cache@0.84.4, metro-cache@0.84.5, metro-config@0.84.4, metro-config@0.84.5, metro-core@0.84.4, metro-core@0.84.5, metro-file-map@0.84.4, metro-file-map@0.84.5, metro-minify-terser@0.84.4, metro-minify-terser@0.84.5, metro-resolver@0.84.4, metro-resolver@0.84.5, metro-runtime@0.84.4, metro-runtime@0.84.5, metro-source-map@0.84.4, metro-source-map@0.84.5, metro-symbolicate@0.84.4, metro-symbolicate@0.84.5, metro-transform-plugins@0.84.4, metro-transform-plugins@0.84.5, metro-transform-worker@0.84.4, metro-transform-worker@0.84.5, metro@0.84.4, metro@0.84.5, natural-compare@1.4.0, ob1@0.84.4, ob1@0.84.5, react-devtools-core@6.1.5, react-remove-scroll-bar@2.3.8, regenerate-unicode-properties@10.2.2, regenerate@1.4.2, regexpu-core@6.4.0, regjsgen@0.8.0, server-only@0.0.1, standard-navigation@0.0.5, structured-headers@0.4.1, tr46@0.0.3, unicode-canonical-property-names-ecmascript@2.0.1, unicode-match-property-ecmascript@2.0.0, unicode-match-property-value-ecmascript@2.2.1, unicode-property-aliases-ecmascript@2.2.0
 
 License: MIT
 
@@ -686,7 +715,7 @@ SOFTWARE.
 ```
 
 ### @jest/console@29.7.0
-Packages (61): @jest/console@29.7.0, @jest/core@29.7.0, @jest/create-cache-key-function@29.7.0, @jest/environment@29.7.0, @jest/expect-utils@29.7.0, @jest/expect@29.7.0, @jest/fake-timers@29.7.0, @jest/globals@29.7.0, @jest/reporters@29.7.0, @jest/schemas@29.6.3, @jest/source-map@29.6.3, @jest/test-result@29.7.0, @jest/test-sequencer@29.7.0, @jest/transform@29.7.0, @jest/types@29.6.3, babel-jest@29.7.0, babel-plugin-jest-hoist@29.6.3, babel-plugin-syntax-hermes-parser@0.36.0, babel-preset-jest@29.6.3, create-jest@29.7.0, diff-sequences@29.6.3, expect@29.7.0, hermes-estree@0.35.0, hermes-estree@0.36.0, hermes-estree@0.36.1, hermes-parser@0.35.0, hermes-parser@0.36.0, hermes-parser@0.36.1, jest-changed-files@29.7.0, jest-circus@29.7.0, jest-cli@29.7.0, jest-config@29.7.0, jest-diff@29.7.0, jest-docblock@29.7.0, jest-each@29.7.0, jest-environment-node@29.7.0, jest-get-type@29.6.3, jest-haste-map@29.7.0, jest-leak-detector@29.7.0, jest-matcher-utils@29.7.0, jest-message-util@29.7.0, jest-mock@29.7.0, jest-regex-util@29.6.3, jest-resolve-dependencies@29.7.0, jest-resolve@29.7.0, jest-runner@29.7.0, jest-runtime@29.7.0, jest-snapshot@29.7.0, jest-util@29.7.0, jest-validate@29.7.0, jest-watcher@29.7.0, jest-worker@29.7.0, jest@29.7.0, pretty-format@29.7.0, react-dom@19.2.3, react-is-19@19.2.6, react-is@19.2.6, react-native@0.86.3, react-test-renderer@19.2.3, react@19.2.3, scheduler@0.27.0
+Packages (62): @jest/console@29.7.0, @jest/core@29.7.0, @jest/create-cache-key-function@29.7.0, @jest/environment@29.7.0, @jest/expect-utils@29.7.0, @jest/expect@29.7.0, @jest/fake-timers@29.7.0, @jest/globals@29.7.0, @jest/reporters@29.7.0, @jest/schemas@29.6.3, @jest/source-map@29.6.3, @jest/test-result@29.7.0, @jest/test-sequencer@29.7.0, @jest/transform@29.7.0, @jest/types@29.6.3, babel-jest@29.7.0, babel-plugin-jest-hoist@29.6.3, babel-plugin-syntax-hermes-parser@0.36.0, babel-preset-jest@29.6.3, create-jest@29.7.0, diff-sequences@29.6.3, expect@29.7.0, fsevents@2.3.3, hermes-estree@0.35.0, hermes-estree@0.36.0, hermes-estree@0.36.1, hermes-parser@0.35.0, hermes-parser@0.36.0, hermes-parser@0.36.1, jest-changed-files@29.7.0, jest-circus@29.7.0, jest-cli@29.7.0, jest-config@29.7.0, jest-diff@29.7.0, jest-docblock@29.7.0, jest-each@29.7.0, jest-environment-node@29.7.0, jest-get-type@29.6.3, jest-haste-map@29.7.0, jest-leak-detector@29.7.0, jest-matcher-utils@29.7.0, jest-message-util@29.7.0, jest-mock@29.7.0, jest-regex-util@29.6.3, jest-resolve-dependencies@29.7.0, jest-resolve@29.7.0, jest-runner@29.7.0, jest-runtime@29.7.0, jest-snapshot@29.7.0, jest-util@29.7.0, jest-validate@29.7.0, jest-watcher@29.7.0, jest-worker@29.7.0, jest@29.7.0, pretty-format@29.7.0, react-dom@19.2.3, react-is-19@19.2.6, react-is@19.2.6, react-native@0.86.3, react-test-renderer@19.2.3, react@19.2.3, scheduler@0.27.0
 
 License: MIT
 
@@ -4948,34 +4977,6 @@ the licensed code:
   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
   DEALINGS IN THE SOFTWARE.
-```
-
-### fsevents@2.3.3
-License: MIT
-
-```text
-MIT License
------------
-
-Copyright (C) 2010-2020 by Philipp Dunkel, Ben Noordhuis, Elan Shankar, Paul Miller
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 ```
 
 ### function-bind@1.1.2
