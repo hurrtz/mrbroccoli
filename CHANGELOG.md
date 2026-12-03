@@ -10,6 +10,8 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
+## 4.4.0 - 2026-12-03
+
 - Spoken replies can use pauses, changes of tone and vocal reactions when the selected speech model supports them. Delivery cues stay out of the conversation transcript.
 
 ## 4.3.0 - 2026-11-21
