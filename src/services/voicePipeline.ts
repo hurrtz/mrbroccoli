@@ -11,6 +11,7 @@ import {
 import { getProviderCircuitState } from "./providerResilience";
 import { cleanupCapturedAudio } from "./voicePipeline/cleanup";
 import { resolveContextualMessages } from "./voicePipeline/context";
+import { getDeliveryProfile } from "./tts/delivery";
 import { runPipelineResponse } from "./voicePipeline/response";
 import { createVoicePipelineTtsQueue } from "./voicePipeline/ttsQueue";
 import { resolvePipelineTranscription } from "./voicePipeline/transcription";
@@ -557,7 +558,12 @@ export async function runVoicePipeline(
       };
     }
 
+    const deliveryProfile =
+      speechAllowed && ttsMode === "provider" && ttsProvider && authorization.allows(ttsProvider, "speech")
+        ? getDeliveryProfile(ttsProvider, ttsModel)
+        : undefined;
     const ttsQueue = createVoicePipelineTtsQueue({
+      deliveryProfile,
       turnId,
       abortSignal,
       callbacks,

@@ -188,6 +188,7 @@ export function createTtsRouteSelector({
         provider: route === "provider" ? ttsProvider : undefined,
         providerModel: route === "provider" ? ttsModel : undefined,
         apiKey: route === "provider" ? ttsApiKey : undefined,
+        delivery: route === "provider" ? context?.delivery : undefined,
         instructions: route === "provider" ? ttsInstructions : undefined,
         ...(route === "provider" && ttsProvider === "elevenlabs"
           ? {

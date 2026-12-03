@@ -18,6 +18,10 @@ import type {
   TtsSynthesisResult,
 } from "./ttsQueue/types";
 
+import {
+  buildDeliveryPrompt, createDeliveryTranscript, readParagraphDelivery, visibleDeliveryText,
+} from "../tts/delivery";
+
 const TTS_PREFETCH_CONCURRENCY = 2;
 
 export function createVoicePipelineTtsQueue(
@@ -35,6 +39,8 @@ export function createVoicePipelineTtsQueue(
     ttsMode,
     ttsProvider,
   } = config;
+  const profile = config.deliveryProfile;
+  const transcript = profile ? createDeliveryTranscript(callbacks.onChunk) : undefined;
   const fallbackRoutes = normalizeFallbackRoutes(
     ttsMode,
     ttsFallbackRoutes,
@@ -235,7 +241,8 @@ export function createVoicePipelineTtsQueue(
       return;
     }
 
-    const speechText = renderTextForSpeech(text);
+    const paragraph = profile ? readParagraphDelivery(text, profile) : undefined;
+    const speechText = renderTextForSpeech(paragraph?.markedText ?? text);
     if (!speechText) {
       return;
     }
@@ -250,13 +257,19 @@ export function createVoicePipelineTtsQueue(
       getTtsChunkTargetChars(routeOrder, ttsProvider),
     );
 
-    segments.forEach((segment, index) => {
+    const chunks = segments.map((segment) => {
+      const plain = profile ? visibleDeliveryText(segment).replace(/\s+/g, " ").trim() : segment;
+      const markedText = plain !== segment && profile ? segment : undefined;
+      const delivery = paragraph?.style || markedText ? { style: paragraph?.style, markedText } : undefined;
+      return { plain, delivery };
+    }).filter(({ plain }) => plain);
+    chunks.forEach(({ plain, delivery }, index) => {
       const previousText = previousProviderText || undefined;
-      const nextText = segments[index + 1];
-      previousProviderText = segment;
+      const nextText = chunks[index + 1]?.plain;
+      previousProviderText = plain;
       enqueueTtsChunk(
-        segment,
-        { previousText, nextText },
+        plain,
+        { previousText, nextText, delivery },
         startsParagraph && index === 0,
       );
     });
@@ -269,7 +282,8 @@ export function createVoicePipelineTtsQueue(
   };
 
   const handleStreamChunk = (text: string) => {
-    callbacks.onChunk(text);
+    if (transcript) transcript.push(text);
+    else callbacks.onChunk(text);
 
     if (replyPlayback !== "stream") {
       return;
@@ -314,6 +328,11 @@ export function createVoicePipelineTtsQueue(
   };
 
   return {
+    deliveryPrompt: profile && buildDeliveryPrompt(profile),
+    finishTranscript(fullText: string) {
+      transcript?.flush();
+      return profile ? visibleDeliveryText(fullText) : fullText;
+    },
     handleResponseDone,
     handleStreamChunk,
   };

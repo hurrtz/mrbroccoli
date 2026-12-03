@@ -20,6 +20,7 @@ export interface StreamChatParams {
   language: AppLanguage;
   conversationSummary?: string;
   pastConversationKnowledge?: string;
+  speechDeliveryPrompt?: string;
   spokenParagraphStreaming?: boolean;
   synthesisContext?: string;
   webSearchContext?: string;
