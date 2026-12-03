@@ -396,8 +396,8 @@ export function createVoicePipelineEventAdapter({
       messageState.queueAssistantNotice(notice);
     },
     onLlmStart: handleLlmStarted,
-    onSpeechTransfer: (stage) => {
-      if (isActiveRun()) onSpeechTransfer?.(stage);
+    onSpeechTransfer: (stage, provider) => {
+      if (isActiveRun()) onSpeechTransfer?.(stage, provider);
     },
     onCouncilProgress: (progress) => {
       if (!isActiveRun()) {

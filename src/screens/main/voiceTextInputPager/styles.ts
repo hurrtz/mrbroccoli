@@ -4,7 +4,7 @@ import { textStyles } from "../../../theme/typography";
 export const PAGE_GAP = 32;
 // A 46pt send button, two 8pt insets and the composer border fit within 68pt.
 export const MIN_TYPING_VIEWPORT_HEIGHT = 68;
-// The stage's 2pt row gap completes the 18pt separation on either side.
+// The stage's 2pt row gap completes the footer’s 18pt separation.
 const CONTROL_ROW_MARGIN = 16;
 
 export const voiceTextInputPagerStyles = StyleSheet.create({
@@ -18,25 +18,9 @@ export const voiceTextInputPagerStyles = StyleSheet.create({
     width: "100%",
     gap: 2,
   },
-  activity: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "center",
-    columnGap: 6,
-    marginBottom: CONTROL_ROW_MARGIN,
-    paddingVertical: 12,
-  },
-  activityTyping: {
-    marginBottom: 4,
-    paddingVertical: 2,
-  },
-  activityText: {
-    ...textStyles.orbCaption,
-    fontSize: textStyles.orbCaption.fontSize * 2,
-    lineHeight: textStyles.orbCaption.lineHeight * 2,
-    flexShrink: 1,
-    textAlign: "center",
-  },
+  // The root's 2pt gap completes the 20pt clearance to the ring.
+  activity: { marginBottom: 18 },
+  activityTyping: { marginBottom: 4 },
   rootWithFooter: {
     justifyContent: "center",
   },

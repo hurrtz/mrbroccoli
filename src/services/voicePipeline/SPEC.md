@@ -216,6 +216,9 @@ failure and cancellation.
 Fallback routes are normalized from the user's explicit policy. A failed
 primary route may move only through that order, and diagnostics retain every
 attempt.
+The queue reports each attempted synthesis route to the workspace, including
+local and cached synthesis before any transfer events. This lets the status
+pill identify the provider during a cloud attempt and clear it on local fallback.
 
 When Council selects a different synthesis route, the final receipt and the
 persisted assistant message both identify that actual provider and model. The

@@ -65,9 +65,9 @@ initial default, but must not permanently couple those settings.
   sentence. That sentence prefixes the localized Hands free state only while
   the session loop is enabled; length, tone, and voice remain unlabelled values
   separated by middle dots.
-- Activity captions preserve the supplied capitalization. Provider verbs
-  follow the icon and are spoken after the provider name. Waiting for the
-  response uses the app's voice.
+- The status pill uses nine sentence-case labels. Actions use a third-person
+  verb where the language permits it. The provider name precedes the action
+  in screen-reader speech.
 - Interpolation placeholders and plural/select shapes must remain consistent
   across locales.
 - Product spelling remains “Mr Broccoli” in every locale unless a deliberate

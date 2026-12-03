@@ -111,7 +111,7 @@ export function createTtsRouteSelector({
     context?: TtsChunkContext,
   ): Promise<RouteAttemptResult> => {
     const diagnostics = diagnosticsForRoute(route, text, speechLanguage);
-    if (route !== "provider") config.callbacks.onSpeechTransfer?.(null);
+    callbacks.onSpeechTransfer?.(null, route === "provider" ? ttsProvider : null);
 
     if (route === "native") {
       return {

@@ -152,8 +152,8 @@ export interface UseVoicePipelineParams {
 }
 
 export interface SpeechTransfer {
-  stage: SpeechTransferStage;
-  provider: Provider;
+  stage: SpeechTransferStage | null;
+  provider: Provider | null;
 }
 
 export interface UseVoicePipelineResult {

@@ -1,3 +1,5 @@
+import type { VoiceVisualPhase } from "../types";
+
 export const lightColors = {
   background: "#FCFBF8",
   backgroundSecondary: "#FCFBF8",
@@ -156,4 +158,35 @@ export function getAccessibleForeground(backgroundColor: string) {
     contrastRatio(backgroundColor, LIGHT_PHASE_FOREGROUND)
     ? DARK_PHASE_FOREGROUND
     : LIGHT_PHASE_FOREGROUND;
+}
+
+/** Phase to the colour that phase owns. Recording reads the track, not the wash. */
+export function getPhaseInk(phase: VoiceVisualPhase, colors: Colors): string {
+  switch (phase) {
+    case "recording":
+      return colors.phaseRecordingTrack;
+    case "transcribing":
+      return colors.phaseTranscribing;
+    case "thinking-briefly":
+      return colors.phaseThinkingBriefly;
+    case "searching":
+      return colors.phaseSearching;
+    case "thinking":
+      return colors.phaseThinking;
+    case "synthesizing":
+      return colors.phaseSynthesizing;
+    case "speaking":
+      return colors.phaseSpeaking;
+    default:
+      return colors.accent;
+  }
+}
+
+/** The pill overlays the same canvas as the orb in both themes. */
+export function getStatusPillColors(phase: VoiceVisualPhase, colors: Colors, dark: boolean) {
+  const phaseColor = getPhaseInk(phase, colors);
+  const ink = dark ? phaseColor : phaseColor.replace(/[0-9a-f]{2}/gi, (channel) =>
+    Math.round(parseInt(channel, 16) * 0.7).toString(16).padStart(2, "0"),
+  );
+  return { phaseColor, ink, tint: withAlpha(phaseColor, dark ? 0.16 : 0.13) };
 }

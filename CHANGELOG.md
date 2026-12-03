@@ -10,6 +10,10 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
+- Voice and text input now show a colour-matched status pill. Nine captions
+  identify the active provider, including web search. The marker pulses while
+  work is in progress and stays still with Reduce Motion.
+
 ## 4.4.0 - 2026-12-03
 
 - Spoken replies can use pauses, changes of tone and vocal reactions when the selected speech model supports them. Delivery cues stay out of the conversation transcript.
