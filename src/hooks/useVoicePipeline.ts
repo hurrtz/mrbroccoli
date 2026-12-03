@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import { useReplyReplayController } from "./voicePipeline/useReplyReplayController";
 import { useVoiceCaptureHandler } from "./voicePipeline/useVoiceCaptureHandler";
 import { useVoiceLiveActivity } from "./voicePipeline/useVoiceLiveActivity";
-import type { SpeechTransferStage } from "../services/voicePipeline/types";
+import type { PipelineCallbacks } from "../services/voicePipeline/types";
 import type { CouncilProgress } from "../services/ulraMode";
 import type { VoicePhaseProgress } from "../types";
 import type {
@@ -28,10 +28,12 @@ export function useVoicePipeline(
     null,
   );
   const ttsProvider = params.ttsProvider;
-  const reportSpeechTransfer = useCallback(
-    (stage: SpeechTransferStage | null) => {
+  const reportSpeechTransfer = useCallback<NonNullable<PipelineCallbacks["onSpeechTransfer"]>>(
+    (stage, routeProvider) => {
       setSpeechTransfer(
-        stage && ttsProvider ? { stage, provider: ttsProvider } : null,
+        routeProvider !== undefined || stage
+          ? { stage, provider: routeProvider === undefined ? ttsProvider : routeProvider }
+          : null,
       );
     },
     [ttsProvider],

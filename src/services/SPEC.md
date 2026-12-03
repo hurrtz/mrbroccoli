@@ -90,6 +90,19 @@ transcript is sent verbatim; delivery instructions travel as a
 raw L16 PCM receives a WAV header, avoiding a doubled header. The 3.1 preview
 keeps the generateContent prompt path.
 
+The following table covers the app’s selectable speech routes. The final reply can choose a small vocabulary of optional delivery cues. Paragraph styles carry across synthesis chunks. Point cues apply once at the marked word. Existing user-specified performance instructions take precedence over generated style instructions.
+
+| Speech model | Delivery used by the app |
+| --- | --- |
+| Eleven v3, v4 and v4 Turbo | Bracketed directions and reactions, such as `[whispers]` and `[laughs]`. [Audio tags](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4) |
+| Eleven Flash v2.5 and Multilingual v2 | Occasional timed pause, e.g. `<break time="0.7s" />`. [Pause support](https://elevenlabs.io/docs/help-center/technical/do-pauses-and-ssml-phoneme-tags-work-with-the-api) |
+| Gemini 3.8 Flash and Flash-Lite TTS | Inline vocal events such as `<chuckle>` and `<short pause>`, with sustained delivery in `speech_metadata.style`. [Speech generation](https://ai.google.dev/gemini-api/docs/speech-generation) |
+| Gemini 3.1 Flash TTS Preview | Bracketed cues such as `[laughs]` or `[whispers]`, and performance instructions in the existing generateContent prompt. [3.1 prompting guide](https://cloud.google.com/blog/products/ai-machine-learning/gemini-3-1-flash-tts-on-google-cloud) |
+| xAI Text to Speech | Point events such as `[laugh]` or `[pause]` and paired delivery tags such as `<whisper>…</whisper>`. [Speech tags](https://docs.x.ai/developers/model-capabilities/audio/text-to-speech) |
+| Mistral Voxtral TTS 3 | Tags such as `[emotion=warm]` and `[pace=slow]`. Voxtral Mini TTS 26.03 uses the selected voice and plain text. [Emotion tags](https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags) · [Generation differences](https://docs.mistral.ai/studio/audio/concepts/voices) |
+| OpenAI GPT-4o Mini TTS (2025-12-15) | Plain speech input plus a separate `instructions` field. TTS-1 and TTS-1-HD use plain speech input. [Speech API](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) |
+| System voices, downloaded Kokoro and Piper | The app’s native and local adapters take plain speech text. |
+
 xAI recorded transcription sends the named serving model and places the file
 last in the multipart request. An optional language hint enables number
 formatting. The service uses the 500 MB published upload limit before transport.

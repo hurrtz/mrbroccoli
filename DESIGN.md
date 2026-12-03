@@ -301,6 +301,7 @@ language checks occur before execution.
   diagnostics.
 - Provider routes reuse the provider key but retain independent model,
   language, timeout, and validation behavior.
+- The final reply prompt takes its delivery vocabulary from the authorized primary speech model. Speech adapters translate cues for the model that actually synthesizes each chunk, including a same-provider retry on a different model.
 - TTS transforms visual response text into speakable text before chunking.
 - Streaming playback queues completed paragraphs. Provider/local synthesis may
   prefetch concurrently, but output is emitted in source order. Android queue

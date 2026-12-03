@@ -173,6 +173,8 @@ The TTS queue separates synthesis scheduling from ordered output:
 6. explicit pause cues separate paragraphs; and
 7. the first fatal synthesis error stops later output and notifies once.
 
+The queue withholds a possible private cue prefix across stream deltas. It splits the annotated speech paragraph separately, reapplies its leading style to each chunk, and sends the plain text to playback callbacks. Only the provider request builder renders the cue syntax for its actual candidate model.
+
 Repeat playback uses one synthesis slot to avoid overlapping a replay request.
 Native speech skips audio synthesis but retains the same paragraph and language
 selection semantics. Wait-mode completion and repeat both split the complete

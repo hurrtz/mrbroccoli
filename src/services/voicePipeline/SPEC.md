@@ -187,6 +187,8 @@ The final response uses hosted `streamChat`. Local response generation is not
 part of this pipeline. Stream chunks update the transcript only after the
 context-leak guard accepts them.
 
+Only the final reply receives delivery guidance. A text-only turn, a local primary voice, or a declined cloud voice has no cue vocabulary. Playback receives approved cues separately from visible text, persisted history, and native fallback text. Re-synthesis from a saved transcript reads its words with the current voice settings.
+
 When playback is streaming, complete paragraphs enter the TTS queue as they
 arrive. Provider/local synthesis prefetches with bounded concurrency while an
 output chain preserves paragraph order, and the native audio queue serializes
@@ -214,6 +216,9 @@ failure and cancellation.
 Fallback routes are normalized from the user's explicit policy. A failed
 primary route may move only through that order, and diagnostics retain every
 attempt.
+The queue reports each attempted synthesis route to the workspace, including
+local and cached synthesis before any transfer events. This lets the status
+pill identify the provider during a cloud attempt and clear it on local fallback.
 
 When Council selects a different synthesis route, the final receipt and the
 persisted assistant message both identify that actual provider and model. The

@@ -98,8 +98,8 @@ precedence, and existing conversations keep their names when opened or restored.
   switch wraps either input mode with adaptive voice-activity detection,
   visible and spoken countdown cues, auto-submit, reply playback, and automatic
   re-arming.
-- Voice and text input share a home caption for readiness, prompt delivery,
-  web search and replies. Voice input also shows recording, transcription
+- Voice and text input share a status pill for readiness, thinking, web search
+  and replies. Voice input also shows recording, transcription
   and spoken output. Provider actions begin with the responsible provider's
   icon. While recording, the ring tracks the
   auto-send deadline and the button exposes the time left to screen readers.
@@ -111,6 +111,7 @@ precedence, and existing conversations keep their names when opened or restored.
   only the still-unfinalized tail.
 - Spoken replies may use system speech, downloaded Kokoro/Piper speech, or a
   capability-gated provider route.
+- New replies may use the selected speech model’s delivery controls where they fit the answer. The chat, saved history and text shared with later reply models contain the readable answer.
 - Speaking Settings always keeps one speech route selected. Stored installs
   from the retired text-only toggle migrate back to enabled spoken replies;
   the transcript remains available independently of that voice route.

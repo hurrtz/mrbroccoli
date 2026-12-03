@@ -161,9 +161,9 @@ export function useReplyReplayController({
           callbacks: {
             onTranscription: () => undefined,
             onChunk: () => undefined,
-            onSpeechTransfer: (stage) => {
+            onSpeechTransfer: (stage, provider) => {
               if (replaySessionRef.current === replaySession && !replayAbortController.signal.aborted) {
-                onSpeechTransfer?.(stage);
+                onSpeechTransfer?.(stage, provider);
               }
             },
             onResponseDone: () => undefined,

@@ -111,7 +111,7 @@ export function createTtsRouteSelector({
     context?: TtsChunkContext,
   ): Promise<RouteAttemptResult> => {
     const diagnostics = diagnosticsForRoute(route, text, speechLanguage);
-    if (route !== "provider") config.callbacks.onSpeechTransfer?.(null);
+    callbacks.onSpeechTransfer?.(null, route === "provider" ? ttsProvider : null);
 
     if (route === "native") {
       return {
@@ -188,6 +188,7 @@ export function createTtsRouteSelector({
         provider: route === "provider" ? ttsProvider : undefined,
         providerModel: route === "provider" ? ttsModel : undefined,
         apiKey: route === "provider" ? ttsApiKey : undefined,
+        delivery: route === "provider" ? context?.delivery : undefined,
         instructions: route === "provider" ? ttsInstructions : undefined,
         ...(route === "provider" && ttsProvider === "elevenlabs"
           ? {

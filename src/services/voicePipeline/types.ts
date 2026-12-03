@@ -32,7 +32,8 @@ export type SpeechTransferStage = "sending-text" | "receiving-audio";
 export interface PipelineCallbacks {
   onSharingCancelled?: () => void;
   onSpeechSkipped?: () => void;
-  onSpeechTransfer?: (stage: SpeechTransferStage | null) => void;
+  /** An explicit provider (or null for local speech) identifies route preparation before transfer. */
+  onSpeechTransfer?: (stage: SpeechTransferStage | null, provider?: Provider | null) => void;
   onTranscription: (
     text: string,
   ) => { conversationId: string; message: Message } | string | null | void;

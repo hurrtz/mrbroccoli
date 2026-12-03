@@ -488,3 +488,58 @@ it("offers a title only to the selected final provider on its first eligible Cou
     await running;
   }
 });
+
+it.each(["stream", "wait"] as const)("keeps %s delivery cues out of visible text and the native fallback", async (replyPlayback) => {
+  await grantChat("openai");
+  await setAiSharingPermission("elevenlabs", "speech", true);
+  const input = turn("spoken-" + replyPlayback, {
+    replyPlayback, ttsMode: "provider", ttsProvider: "elevenlabs",
+    ttsModel: "eleven_v4", ttsFallbackRoutes: ["native"], spokenRepliesEnabled: true,
+  });
+  const marked = "⟦voice:whisper⟧Hör zu. ⟦voice:pause⟧Jetzt. [Quelle](https://example.com)";
+  const plain = "Hör zu. Jetzt. [Quelle](https://example.com)";
+  jest.mocked(streamChat).mockImplementationOnce(async ({ onChunk, onDone, speechDeliveryPrompt }) => {
+    expect(speechDeliveryPrompt).toContain("⟦voice:whisper⟧");
+    for (const char of marked) onChunk(char);
+    await onDone(marked);
+  });
+  jest.mocked(synthesizeSpeech).mockRejectedValueOnce(new Error("Speech unavailable"));
+  await runVoicePipeline(input);
+  const chunks = jest.mocked(input.callbacks.onChunk).mock.calls.map(([text]) => text).join("");
+  expect(chunks).toBe(plain);
+  expect(input.callbacks.onResponseDone).toHaveBeenCalledWith(plain, undefined, expect.anything());
+  expect(synthesizeSpeech).toHaveBeenCalledWith(expect.objectContaining({
+    text: "Hör zu. Jetzt. Quelle",
+    delivery: { style: "whisper", markedText: "Hör zu. ⟦voice:pause⟧ Jetzt. Quelle" },
+  }));
+  expect(input.callbacks.onSpeechTextReady).toHaveBeenCalledWith("Hör zu. Jetzt. Quelle", undefined, expect.anything(), false);
+});
+
+it("omits model delivery guidance when cloud speech is declined even with a native fallback", async () => {
+  await grantChat("openai");
+  await setAiSharingPermission("elevenlabs", "speech", false);
+  await runVoicePipeline(turn("blocked-speech", {
+    spokenRepliesEnabled: true, ttsMode: "provider", ttsProvider: "elevenlabs",
+    ttsModel: "eleven_v4", ttsFallbackRoutes: ["native"],
+  }));
+  expect(jest.mocked(streamChat).mock.lastCall?.[0].speechDeliveryPrompt).toBeUndefined();
+  expect(synthesizeSpeech).not.toHaveBeenCalled();
+});
+
+it("keeps literal brackets and omits an unfinished delivery cue at completion", async () => {
+  await grantChat("openai");
+  await setAiSharingPermission("elevenlabs", "speech", true);
+  const input = turn("truncated-delivery", {
+    ttsMode: "provider", ttsProvider: "elevenlabs", ttsModel: "eleven_v3", spokenRepliesEnabled: true,
+  });
+  const marked = "Read [pause] and ⟦x⟧.⟦voice:whis";
+  jest.mocked(streamChat).mockImplementationOnce(async ({ onChunk, onDone }) => {
+    for (const char of marked) onChunk(char);
+    await onDone(marked);
+  });
+  await runVoicePipeline(input);
+  const plain = "Read [pause] and ⟦x⟧.";
+  expect(jest.mocked(input.callbacks.onChunk).mock.calls.map(([text]) => text).join("")).toBe(plain);
+  expect(input.callbacks.onResponseDone).toHaveBeenCalledWith(plain, undefined, expect.anything());
+  expect(jest.mocked(synthesizeSpeech).mock.lastCall?.[0].text).toBe(plain);
+});

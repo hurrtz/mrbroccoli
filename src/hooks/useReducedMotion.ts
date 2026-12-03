@@ -2,8 +2,8 @@ import React from "react";
 import { AccessibilityInfo } from "react-native";
 
 /** Mirrors the OS Reduce Motion preference and updates while the app is open. */
-export function useReducedMotion(): boolean {
-  const [reducedMotion, setReducedMotion] = React.useState(false);
+export function useReducedMotion(initialValue = false): boolean {
+  const [reducedMotion, setReducedMotion] = React.useState(initialValue);
 
   React.useEffect(() => {
     let mounted = true;

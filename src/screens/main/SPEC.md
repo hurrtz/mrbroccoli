@@ -174,16 +174,16 @@ receive already-derived state and callbacks.
   keeps the caption below the conversation settings and above the field. On a
   folded Duo, the focused field and send button fit beside each other beneath
   the complete standard-size caption. Next-turn controls and enlarged copy
-  remain reachable by scrolling when space is tight. The 18pt
-  monospaced caption is twice the size of the control captions below and scales
-  with the user's text size. Its distance from the ring
-  mirrors the lower control row when the stage has room. The actor's icon
-  precedes transcription, prompt receipt, web search, streamed answers, and
-  both directions of speech transfer. On-device transcription uses the device
-  glyph. Ready, listening, waiting for a reply, speech preparation, playback
-  and pause use the app's own voice. The caption preserves localized casing.
+  remain reachable by scrolling when space is tight. The centred status pill sits
+  20pt above the ring. Its 14pt semibold label stays on one line and scales with Dynamic Type.
+  Search, transcription, reply and speech synthesis use the active provider's
+  logo. On-device actions use a dot. Only the marker pulses while busy.
+  Ready and paused are still. Reduce Motion keeps the whole pill static.
+  Prompt receipt and waiting share one thinking caption. Speech preparation
+  and both transfer directions share one synthesis caption. Screen readers
+  announce each visible caption change once.
   During recording, the button exposes the time left as its accessibility
-  value. Screen readers announce changes of activity.
+  value.
 - The processing ring uses the running turn’s output mode. Spoken replies use
   the time to first speech, and text-only replies use the time to completion.
   A configured cloud speech fallback shows the provider actually transferring

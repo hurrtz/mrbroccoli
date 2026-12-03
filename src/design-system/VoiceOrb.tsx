@@ -19,31 +19,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import type { VoiceVisualPhase } from "../types";
-import { getAccessibleForeground, type Colors } from "../theme/colors";
+import { getAccessibleForeground, getPhaseInk } from "../theme/colors";
 import { useTheme } from "../theme/ThemeContext";
 import { PhosphorIcon, type PhosphorIconName } from "./PhosphorIcon";
-
-/** Phase to the colour that phase owns. Recording reads the track, not the wash. */
-function getPhaseInk(phase: VoiceVisualPhase, colors: Colors): string {
-  switch (phase) {
-    case "recording":
-      return colors.phaseRecordingTrack;
-    case "transcribing":
-      return colors.phaseTranscribing;
-    case "thinking-briefly":
-      return colors.phaseThinkingBriefly;
-    case "searching":
-      return colors.phaseSearching;
-    case "thinking":
-      return colors.phaseThinking;
-    case "synthesizing":
-      return colors.phaseSynthesizing;
-    case "speaking":
-      return colors.phaseSpeaking;
-    default:
-      return colors.accent;
-  }
-}
 
 /**
  * The glyph says what tapping does, not what the machine is doing.
