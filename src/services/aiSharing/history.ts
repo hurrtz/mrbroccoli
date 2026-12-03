@@ -224,7 +224,7 @@ function canInheritReceipt(recipient: string) {
   return Boolean(
     host &&
       hasAiSharingPermission("openrouter", "history") &&
-      getPolicy().hostGrants.includes(host + "/history"),
+      (getPolicy().bulkGrants.includes("openrouter/history") || getPolicy().hostGrants.includes(host + "/history")),
   );
 }
 

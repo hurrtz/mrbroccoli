@@ -10,6 +10,10 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
+- Allow or block all supported models in one tap under Data & privacy → AI
+  sharing. Choose **Allow all models** in a model approval sheet to continue
+  the current request and remember that choice on this device.
+
 ## 4.3.0 - 2026-11-21
 
 - Mr Broccoli now asks before sharing with a new AI or speech provider and

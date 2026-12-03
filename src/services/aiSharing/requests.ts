@@ -17,6 +17,7 @@ import {
   publishAiSharing,
   revocationVersion,
   setAiSharingPermission,
+  setBulkModelPolicy,
   setSystemSpeechPermission,
   updatePolicy,
 } from "./policy";
@@ -66,11 +67,22 @@ export function isAiSharingOptionalSkipped(
   );
 }
 
+function councilApproved(request: AiSharingRequest) {
+  const { council } = request;
+  if (!council) return true;
+  const policy = getPolicy();
+  return policy.councils.includes(councilKey(council, request.openRouterModels)) ||
+    [...council.providers, council.synthesisProvider].every((provider) =>
+      policy.bulkGrants.includes(needKey({ provider, purpose: "council" })) &&
+      policy.bulkGrants.includes(needKey({ provider, purpose: "prompt" })),
+    );
+}
+
 function authorize(
   entry: Queued,
   once: readonly AiSharingNeed[] = [],
 ): AiSharingAuthorization {
-  const { required, optional = [], council } = entry.request;
+  const { required, optional = [] } = entry.request;
   const temporary = new Set(once.map(needKey));
   const grants = new Map<string, number>();
   for (const need of [...required, ...optional]) {
@@ -99,16 +111,9 @@ function authorize(
     },
     allows(provider, purpose) {
       const key = needKey({ provider, purpose });
-      if (entry.signal?.aborted || grants.get(key) !== revocationVersion(key))
-        return false;
-      if (
-        purpose === "council" &&
-        council &&
-        !getPolicy().councils.includes(
-          councilKey(council, entry.request.openRouterModels),
-        )
-      )
-        return false;
+      if (entry.signal?.aborted || grants.get(key) !== revocationVersion(key) ||
+          getAiSharingSnapshot().permissions[provider]?.[purpose] === "denied") return false;
+      if (purpose === "council" && !councilApproved(entry.request)) return false;
       return (
         temporary.has(key) ||
         hasAiSharingPermission(
@@ -169,15 +174,13 @@ function advance() {
         modelsForPurpose(need.purpose, request),
       ),
   );
-  const newCouncil =
-    request.council &&
-    !getPolicy().councils.includes(
-      councilKey(request.council, request.openRouterModels),
-    );
+  const needsHistoryConfirmation = request.shareEarlier && request.required.some(
+    (need) => !getPolicy().bulkGrants.includes(needKey(need)),
+  );
   if (
     (!request.systemSpeech || systemState === "allowed") &&
-    !request.shareEarlier &&
-    !newCouncil &&
+    !needsHistoryConfirmation &&
+    councilApproved(request) &&
     !missingRequired.length &&
     !optional.length
   ) {
@@ -231,6 +234,33 @@ export async function requestAiSharing(
     signal?.addEventListener("abort", abort, { once: true });
     advance();
   });
+}
+
+function refreshPendingModelRequest() {
+  const pending = getAiSharingSnapshot().pending;
+  if (!pending || queue[0]?.settling ||
+      !(pending.request.required.length || pending.request.optional?.length)) return;
+  publishAiSharing({ pending: null });
+  advance();
+}
+
+/** A sheet action applies only while its own request is pending. */
+export async function setAllModelSharing(allowed: boolean, pendingId?: number) {
+  const entry = queue[0];
+  const fromSheet = pendingId !== undefined;
+  const stillRequested = () => !fromSheet || (
+    queue[0] === entry && getAiSharingSnapshot().pending?.id === pendingId && !entry.signal?.aborted
+  );
+  if (fromSheet && (!entry || entry.settling || !stillRequested())) return;
+  if (fromSheet) entry.settling = true;
+  try {
+    const saved = setBulkModelPolicy(allowed, stillRequested);
+    if (!allowed) refreshPendingModelRequest();
+    await saved;
+  } finally {
+    if (fromSheet) entry.settling = false;
+  }
+  refreshPendingModelRequest();
 }
 
 export async function resolveAiSharing(

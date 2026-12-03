@@ -1,27 +1,20 @@
 import React from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 
-import {
-  PROVIDER_LABELS,
-  PROVIDER_LLM_SUPPORT,
-  PROVIDER_MODELS,
-  PROVIDER_ORDER,
-  PROVIDER_STT_SUPPORT,
-  PROVIDER_TTS_SUPPORT,
-} from "../../../constants/models";
-import { isWebSearchProvider } from "../../../constants/webSearch";
+import { PROVIDER_LABELS, PROVIDER_ORDER } from "../../../constants/models";
 import { useLocalization } from "../../../i18n";
 import {
   AI_SHARING_PURPOSES,
   getSystemSpeechName,
   setAiSharingPermission,
+  setAllModelSharing,
+  supportsAiSharingPurpose,
   setSystemSpeechPermission,
   type AiSharingPurpose,
 } from "../../../services/aiSharing";
 import { useTheme } from "../../../theme/ThemeContext";
 import { fonts } from "../../../theme/typography";
-import type { Provider, Settings } from "../../../types";
-import { modelSupportsImageInput } from "../../../utils/imageInputCapabilities";
+import type { Settings } from "../../../types";
 import {
   AI_SHARING_COPY,
   useAiSharingSnapshot,
@@ -29,23 +22,6 @@ import {
 import { SettingsChoiceRow } from "../settings-primitives/SettingsChoiceRow";
 import { SettingsGroup } from "../settings-primitives/SettingsGroup";
 import { SettingsRow } from "../settings-primitives/SettingsRow";
-
-function supportsPurpose(provider: Provider, purpose: AiSharingPurpose) {
-  switch (purpose) {
-    case "transcription":
-      return PROVIDER_STT_SUPPORT[provider] === "provider";
-    case "speech":
-      return PROVIDER_TTS_SUPPORT[provider] === "provider";
-    case "search":
-      return isWebSearchProvider(provider);
-    case "images":
-      return PROVIDER_MODELS[provider].some(({ id }) =>
-        modelSupportsImageInput(provider, id),
-      );
-    default:
-      return PROVIDER_LLM_SUPPORT[provider] === "provider";
-  }
-}
 
 function PermissionChoice({
   decision,
@@ -92,8 +68,9 @@ function PermissionChoice({
 export function AiSharingSettingsPage({ settings }: { settings: Settings }) {
   const { colors } = useTheme();
   const { isRtl, language, t } = useLocalization();
-  const { permissions, ready, systemSpeech } = useAiSharingSnapshot();
+  const { allModels, permissions, ready, systemSpeech } = useAiSharingSnapshot();
   const systems = Object.entries(systemSpeech ?? {});
+  const [bulkSaving, setBulkSaving] = React.useState(false);
   const [error, setError] = React.useState(false);
   const providers = PROVIDER_ORDER.filter(
     (provider) => settings.apiKeys[provider]?.trim() || permissions[provider],
@@ -102,11 +79,41 @@ export function AiSharingSettingsPage({ settings }: { settings: Settings }) {
     setError(false);
     void promise.catch(() => setError(true));
   }
+  function saveAll(allowed: boolean) {
+    setBulkSaving(true);
+    save(setAllModelSharing(allowed).finally(() => setBulkSaving(false)));
+  }
   return (
     <View style={{ direction: isRtl ? "rtl" : "ltr" }}>
       <Text style={[styles.description, { color: colors.textSecondary }]}>
         {t("aiSharingSettingsDescription")}
       </Text>
+      {ready && (
+        <SettingsGroup>
+          <SettingsRow
+            label={t("aiSharingAllowAll")}
+            supporting={t("aiSharingAllDetail")}
+            accessibilityHint={t("aiSharingAllDetail")}
+            control={null}
+            supportingLines={0}
+            icon="check-circle"
+            disabled={bulkSaving || (!error && allModels === "allowed")}
+            value={allModels === "allowed" ? t("aiSharingAllowed") : undefined}
+            onPress={() => saveAll(true)}
+            testID="ai-sharing-allow-all"
+          />
+          <SettingsRow
+            label={t("aiSharingBlockAll")}
+            control={null}
+            icon="stop"
+            disabled={bulkSaving || (!error && allModels === "denied")}
+            value={allModels === "denied" ? t("aiSharingBlocked") : undefined}
+            onPress={() => saveAll(false)}
+            last
+            testID="ai-sharing-block-all"
+          />
+        </SettingsGroup>
+      )}
       {error ? (
         <Text
           accessibilityRole="alert"
@@ -131,7 +138,7 @@ export function AiSharingSettingsPage({ settings }: { settings: Settings }) {
           const purposes = AI_SHARING_PURPOSES.filter(
             (purpose) =>
               permissions[provider]?.[purpose] ||
-              supportsPurpose(provider, purpose),
+              supportsAiSharingPurpose(provider, purpose),
           );
           return (
             <SettingsGroup

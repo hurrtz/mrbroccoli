@@ -19,6 +19,7 @@ import {
   getSystemSpeechName,
   needKey,
   resolveAiSharing,
+  setAllModelSharing,
   uniqueNeeds,
   type AiSharingNeed,
   type AiSharingPending,
@@ -39,6 +40,7 @@ export function AiSharingSheet({
   const { colors } = useTheme();
   const [optional, setOptional] = React.useState<AiSharingNeed[]>([]);
   const [rememberImages, setRememberImages] = React.useState<Provider[]>([]);
+  const [bulkError, setBulkError] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const { request } = pending;
   const openRouterHosts = getOpenRouterHosts(request.openRouterModels);
@@ -63,7 +65,14 @@ export function AiSharingSheet({
       allow ? { optional, rememberImages } : null,
     );
   }
-  const cancel = () => finish(false);
+  function allowAll() {
+    setSaving(true);
+    setBulkError(false);
+    void setAllModelSharing(true, pending.id)
+      .catch(() => setBulkError(true))
+      .finally(() => setSaving(false));
+  }
+  const cancel = () => { if (!saving) finish(false); };
   const cancelLabel =
     request.systemSpeech ||
     (!request.council &&
@@ -124,6 +133,27 @@ export function AiSharingSheet({
               : "aiSharingRequestDescription",
           )}
         </Text>
+        {providers.length > 0 && (
+          <SettingsGroup style={styles.rows}>
+            <SettingsRow
+              label={t("aiSharingAllowAll")}
+              supporting={t("aiSharingAllDetail")}
+              accessibilityHint={t("aiSharingAllDetail")}
+              control={null}
+              supportingLines={0}
+              icon="check-circle"
+              disabled={saving}
+              onPress={allowAll}
+              last
+              testID="ai-sharing-allow-all"
+            />
+          </SettingsGroup>
+        )}
+        {bulkError && (
+          <Text accessibilityRole="alert" style={[styles.body, { color: colors.danger }]}>
+            {t("persistenceFailure")}
+          </Text>
+        )}
         {request.council ? (
           <View style={styles.council}>
             <Text style={[styles.body, { color: colors.text }]}>

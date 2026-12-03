@@ -69,3 +69,13 @@ it("lists only used or configured recipients and edits and revokes individual pu
     expect(getAiSharingSnapshot().systemSpeech?.apple).toBe("denied"),
   );
 });
+
+it("applies both bulk choices from the sharing settings without an API key", async () => {
+  const screen = renderWithProviders(<AiSharingSettingsPage settings={DEFAULT_SETTINGS} />);
+  fireEvent.press(await screen.findByTestId("ai-sharing-allow-all"));
+  await waitFor(() => expect(getAiSharingSnapshot().allModels).toBe("allowed"));
+  expect(getAiSharingSnapshot().permissions.elevenlabs?.speech).toBe("allowed");
+  fireEvent.press(screen.getByTestId("ai-sharing-block-all"));
+  await waitFor(() => expect(getAiSharingSnapshot().allModels).toBe("denied"));
+  expect(getAiSharingSnapshot().permissions.anthropic?.prompt).toBe("denied");
+});

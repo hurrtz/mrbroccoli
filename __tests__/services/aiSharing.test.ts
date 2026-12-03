@@ -438,3 +438,123 @@ it("forgets cached text immediately when deleting its durable privacy receipts f
   );
   expect(sharing.getAiSharingHistory("removed", [msg], ["openai"])).toEqual([]);
 });
+
+it("allows all from the sheet, resumes queued requests and remembers all supported uses after restart", async () => {
+  await sharing.setAiSharingPermission("elevenlabs", "speech", false);
+  const first = sharing.requestAiSharing({ required: [prompt], optional: [photo] });
+  const queued = sharing.requestAiSharing({ required: [{ provider: "anthropic", purpose: "knowledge" }] });
+  await next();
+  const id = sharing.getAiSharingSnapshot().pending!.id;
+  await sharing.setAllModelSharing(true, id);
+  expect((await first)?.allows("openai", "images")).toBe(true);
+  expect((await queued)?.allows("anthropic", "knowledge")).toBe(true);
+  expect(sharing.getAiSharingSnapshot()).toMatchObject({ pending: null, allModels: "allowed" });
+  await restart();
+  for (const need of [
+    { provider: "elevenlabs", purpose: "speech" },
+    { provider: "elevenlabs", purpose: "transcription" },
+    { provider: "gemini", purpose: "search" },
+    { provider: "openai", purpose: "titles" },
+  ] as const) {
+    expect((await sharing.requestAiSharing({ required: [need] }))?.allows(need.provider, need.purpose)).toBe(true);
+  }
+  expect(sharing.hasAiSharingPermission("openrouter", "prompt", "anthropic/claude")).toBe(true);
+  expect(await sharing.requestAiSharing({ required: [{ provider: "openrouter", purpose: "prompt" }],
+    openRouterModels: ["unknown/model"] })).toBeNull();
+  expect(await sharing.requestAiSharing({
+    required: [{ provider: "openrouter", purpose: "council" }],
+    council: { providers: ["openrouter", "anthropic"], synthesisProvider: "anthropic" },
+    openRouterModels: ["google/gemini"],
+  })).toBeTruthy();
+
+  await sharing.loadAiSharingHistory("chat");
+  expect(sharing.getAiSharingHistory("chat", [msg], ["openai"])).toEqual([]);
+  expect(await sharing.shareAiSharingHistory("chat", [msg], "openai")).toBe(true);
+  expect(sharing.getAiSharingHistory("chat", [msg], ["openai"])).toEqual([msg]);
+  await sharing.setAiSharingPermission("openrouter", "prompt", null);
+  expect(sharing.hasAiSharingPermission("openrouter", "prompt", "anthropic/claude")).toBe(false);
+  expect(sharing.hasAiSharingPermission("openrouter", "history", "anthropic/claude")).toBe(true);
+  expect(sharing.getAiSharingSnapshot().allModels).toBeUndefined();
+});
+
+it("blocks all immediately, invalidates one-time and remembered grants, and permits granular exceptions", async () => {
+  const first = sharing.requestAiSharing({ required: [prompt, photo], imageCount: 1 });
+  await respond();
+  const once = await first;
+  const waiting = sharing.requestAiSharing({ required: [{ provider: "anthropic", purpose: "prompt" }] });
+  await next();
+  const staleId = sharing.getAiSharingSnapshot().pending!.id;
+  const block = sharing.setAllModelSharing(false);
+  expect(once?.allows("openai", "images")).toBe(false);
+  await sharing.setAllModelSharing(true, staleId);
+  await block;
+  expect(await waiting).toBeNull();
+  expect(await sharing.requestAiSharing({ required: [prompt] })).toBeNull();
+  await restart();
+  expect(sharing.getAiSharingSnapshot().allModels).toBe("denied");
+  await sharing.setAiSharingPermission("openai", "prompt", true);
+  expect((await sharing.requestAiSharing({ required: [prompt] }))?.allows("openai", "prompt")).toBe(true);
+  expect(sharing.hasAiSharingPermission("openai", "images")).toBe(false);
+  expect(once?.allows("openai", "images")).toBe(false);
+});
+
+it("keeps the sheet retryable on failed bulk approval and fails closed on failed bulk withdrawal", async () => {
+  const request = sharing.requestAiSharing({ required: [prompt] });
+  await next();
+  const id = sharing.getAiSharingSnapshot().pending!.id;
+  mockWriteFails = true;
+  await expect(sharing.setAllModelSharing(true, id)).rejects.toThrow("storage full");
+  expect(sharing.getAiSharingSnapshot().pending?.id).toBe(id);
+  expect(sharing.hasAiSharingPermission("openai", "prompt")).toBe(false);
+  mockWriteFails = false;
+  await sharing.setAllModelSharing(true, id);
+  const grant = await request;
+  mockWriteFails = true;
+  const block = sharing.setAllModelSharing(false);
+  expect(grant?.allows("openai", "prompt")).toBe(false);
+  await expect(block).rejects.toThrow("storage full");
+  mockWriteFails = false;
+  await restart();
+  expect(sharing.hasAiSharingPermission("openai", "prompt")).toBe(false);
+});
+
+it("keeps system speech separate and drops stale bulk approval from an aborted sheet", async () => {
+  const aborted = new AbortController();
+  const request = sharing.requestAiSharing({ required: [prompt] }, aborted.signal);
+  await next();
+  const id = sharing.getAiSharingSnapshot().pending!.id;
+  const save = sharing.setAllModelSharing(true, id);
+  aborted.abort();
+  await save;
+  expect(await request).toBeNull();
+  expect(sharing.hasAiSharingPermission("openai", "prompt")).toBe(false);
+  await sharing.setSystemSpeechPermission("apple", false);
+  await sharing.setAllModelSharing(true);
+  expect(await sharing.requestAiSharing({ required: [], systemSpeech: "apple" })).toBeNull();
+  await sharing.setSystemSpeechPermission("apple", true);
+  await sharing.setAllModelSharing(false);
+  expect((await sharing.requestAiSharing({ required: [], systemSpeech: "apple" }))
+    ?.allowsSystemSpeech?.("apple")).toBe(true);
+  await sharing.setAllModelSharing(true);
+  mockInstallationFiles.clear();
+  await restart();
+  expect(sharing.getAiSharingSnapshot().allModels).toBeUndefined();
+  expect(sharing.hasAiSharingPermission("openai", "prompt")).toBe(false);
+});
+
+it("remembers a retried withdrawal and orders overlapping bulk and individual choices", async () => {
+  await sharing.setAllModelSharing(true);
+  mockWriteFails = true;
+  await expect(sharing.setAllModelSharing(false)).rejects.toThrow("storage full");
+  mockWriteFails = false;
+  await sharing.setAllModelSharing(false);
+  await restart();
+  expect(sharing.getAiSharingSnapshot().allModels).toBe("denied");
+  await Promise.all([
+    sharing.setAllModelSharing(true),
+    sharing.setAiSharingPermission("openai", "images", false),
+  ]);
+  await restart();
+  expect(sharing.hasAiSharingPermission("openai", "prompt")).toBe(true);
+  expect(sharing.hasAiSharingPermission("openai", "images")).toBe(false);
+});
