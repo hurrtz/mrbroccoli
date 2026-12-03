@@ -31,6 +31,7 @@ import {
   writeBlobAudioFile,
   writeBase64AudioFile,
 } from "./shared";
+import { renderDelivery, type SpeechDelivery } from "./delivery";
 import { fetchWithDeadline } from "../networkFetch";
 import { getProviderModelCandidates } from "../providerModelCandidates";
 import { executeProviderModelRequest } from "../providerResilience";
@@ -271,6 +272,7 @@ export async function synthesizeProviderSpeech(params: {
   apiKey?: string;
   language: AppLanguage;
   speechLanguage?: SpeechLanguage;
+  delivery?: SpeechDelivery;
   instructions?: string;
   previousText?: string;
   nextText?: string;
@@ -349,11 +351,10 @@ export async function synthesizeProviderSpeech(params: {
     maxSameModelRetries: 0,
     provider,
     request: async (selectedModel) => {
-      const selectedInstructions =
-        instructions?.trim() &&
-        providerTtsModelSupportsInstructions(provider, selectedModel)
-          ? instructions.trim()
-          : "";
+      const delivery = renderDelivery(provider, selectedModel, text, params.delivery);
+      const selectedInstructions = providerTtsModelSupportsInstructions(provider, selectedModel)
+        ? instructions?.trim() || delivery.instruction || ""
+        : "";
 
       if (
         config.kind === "gemini" &&
@@ -380,7 +381,7 @@ export async function synthesizeProviderSpeech(params: {
                   content: [
                     {
                       type: "text",
-                      text,
+                      text: delivery.text,
                       ...(selectedInstructions
                         ? {
                             annotations: [
@@ -447,7 +448,7 @@ export async function synthesizeProviderSpeech(params: {
                   parts: [
                     {
                       text: buildGeminiTtsPrompt(
-                        text,
+                        delivery.text,
                         selectedInstructions,
                         speechLanguage,
                       ),
@@ -506,7 +507,7 @@ export async function synthesizeProviderSpeech(params: {
         requestFormat: config.requestFormat,
         selectedModel,
         selectedVoice: resolvedVoice,
-        text,
+        text: delivery.text,
         previousText,
         nextText,
         speechLanguage,

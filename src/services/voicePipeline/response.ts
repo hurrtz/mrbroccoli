@@ -184,7 +184,7 @@ export async function runPipelineResponse({
           }
         : undefined;
 
-    const persisted = callbacks.onResponseDone(fullText, combinedUsage, {
+    const persisted = callbacks.onResponseDone(ttsQueue.finishTranscript(fullText), combinedUsage, {
       ...responseMetadata,
       ...llmMetadata,
       turnReceipt: {
@@ -208,6 +208,7 @@ export async function runPipelineResponse({
     language,
     conversationSummary,
     pastConversationKnowledge,
+    speechDeliveryPrompt: ttsQueue.deliveryPrompt,
     spokenParagraphStreaming:
       spokenRepliesEnabled && replyPlayback === "stream",
     synthesisContext,

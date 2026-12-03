@@ -1,3 +1,4 @@
+import { resetProviderModelHealthForTests } from "../../src/services/providerResilience";
 import { synthesizeProviderSpeech } from "../../src/services/tts/providerRoute";
 
 global.fetch = jest.fn();
@@ -202,4 +203,75 @@ describe("synthesizeProviderSpeech", () => {
 
     expect(fetch).toHaveBeenCalledTimes(1);
   });
+});
+
+describe("model-specific speech delivery on the wire", () => {
+  beforeEach(resetProviderModelHealthForTests);
+
+  const cases = [
+    ["elevenlabs", "eleven_v3", "[whispers] This [short pause] works."],
+    ["elevenlabs", "eleven_v4", "[whispers] This [short pause] works."],
+    ["elevenlabs", "eleven_v4_turbo", "[whispers] This [short pause] works."],
+    ["elevenlabs", "eleven_flash_v2_5", 'This <break time="0.7s" /> works.'],
+    ["elevenlabs", "eleven_multilingual_v2", 'This <break time="0.7s" /> works.'],
+    ["xai", "text-to-speech", "<whisper> This [pause] works. </whisper>"],
+    ["mistral", "voxtral-mini-tts-3-0", "[pace=slow] This works."],
+    ["mistral", "voxtral-mini-tts-2603", "This works."],
+    ["openai", "tts-1", "This works."],
+    ["openai", "tts-1-hd", "This works."],
+    ["openai", "gpt-4o-mini-tts-2025-12-15", "This works."],
+    ["gemini", "gemini-3.1-flash-tts-preview", "[whispers] This [short pause] works."],
+    ["gemini", "gemini-3.8-flash-tts", "This <short pause> works."],
+    ["gemini", "gemini-3.8-flash-lite-tts", "This <short pause> works."],
+  ] as const;
+
+  it.each(cases)("%s %s renders only its supported controls", async (provider, model, expected) => {
+    const fetchMock = jest.mocked(fetch);
+    fetchMock.mockClear();
+    fetchMock.mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(["audio"]),
+      json: async () => ({
+        audio_data: "ZmFrZQ==",
+        steps: [{ type: "model_output", content: [{ type: "audio", data: "ZmFrZQ==", mime_type: "audio/wav" }] }],
+        candidates: [{ content: { parts: [{ inlineData: { data: "ZmFrZQ==", mimeType: "audio/L16" } }] } }],
+      }),
+    } as Response);
+    await synthesizeProviderSpeech({
+      provider, providerModel: model, text: "This works.", voice: "voice-it", language: "en", apiKey: "test",
+      delivery: { style: provider === "mistral" ? "slow" : "whisper", markedText: "This ⟦voice:pause⟧ works." },
+    });
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    if (model.startsWith("gemini-3.8")) {
+      expect(body.input[0].content[0]).toMatchObject({
+        text: expected, annotations: [{ type: "speech_metadata", style: "Speak in a whisper." }],
+      });
+    } else if (model.startsWith("gemini-3.1")) {
+      expect(body.contents[0].parts[0].text).toContain("Transcript:\n" + expected);
+    } else {
+      expect(body.text ?? body.input).toBe(expected);
+      expect(body.instructions).toBe(model.startsWith("gpt-4o") ? "Speak in a whisper." : undefined);
+    }
+  });
+});
+
+it("re-renders an expressive ElevenLabs request when Flash takes over", async () => {
+  resetProviderModelHealthForTests();
+  const fetchMock = jest.mocked(fetch);
+  fetchMock.mockReset();
+  fetchMock.mockResolvedValueOnce({
+    ok: false, status: 404, text: async () => "Model eleven_v4 not found",
+  } as Response).mockResolvedValueOnce({
+    ok: true, blob: async () => new Blob(["audio"]),
+  } as Response);
+  await synthesizeProviderSpeech({
+    provider: "elevenlabs", providerModel: "eleven_v4", voice: "voice-it",
+    text: "Wait. Listen.", language: "en", apiKey: "test",
+    delivery: { style: "whisper", markedText: "Wait. ⟦voice:pause⟧ Listen." },
+  });
+  const bodies = fetchMock.mock.calls.map(([, options]) => JSON.parse(String(options?.body)));
+  expect(bodies.map(({ model_id, text }) => [model_id, text])).toEqual([
+    ["eleven_v4", "[whispers] Wait. [short pause] Listen."],
+    ["eleven_flash_v2_5", 'Wait. <break time="0.7s" /> Listen.'],
+  ]);
 });

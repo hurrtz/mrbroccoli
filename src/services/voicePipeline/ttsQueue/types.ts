@@ -1,3 +1,4 @@
+import type { DeliveryProfile, SpeechDelivery } from "../../tts/delivery";
 import type { SpeechLanguage, TtsBackendMode } from "../../../types";
 import type {
   SpeechDiagnosticSource,
@@ -7,6 +8,7 @@ import type { RunVoicePipelineParams } from "../types";
 import type { AiSharingAuthorization } from "../../aiSharing";
 
 export interface CreateVoicePipelineTtsQueueParams {
+  deliveryProfile?: DeliveryProfile;
   turnId?: string;
   abortSignal?: AbortSignal;
   callbacks: RunVoicePipelineParams["callbacks"];
@@ -50,6 +52,7 @@ export type RouteAttemptResult =
   | { kind: "error"; error: Error };
 
 export type TtsChunkContext = {
+  delivery?: SpeechDelivery;
   previousText?: string;
   nextText?: string;
 };
