@@ -1,6 +1,7 @@
 import {
   darkColors,
   getAccessibleForeground,
+  getStatusPillColors,
   lightColors,
   withAlpha,
 } from "../../src/theme/colors";
@@ -191,3 +192,20 @@ describe("withAlpha", () => {
     expect(withAlpha("rgba(3, 7, 18, 0.14)", 0.3)).toBe("rgba(3, 7, 18, 0.14)");
   });
 });
+
+describe.each([["light", lightColors], ["dark", darkColors]] as const)(
+  "%s status pill on the workspace canvas", (mode, colors) => {
+    it.each(["idle", "recording", "transcribing", "searching", "thinking-briefly",
+      "thinking", "synthesizing", "speaking"] as const)("keeps %s text above 4.5:1", (phase) => {
+      const { ink, tint } = getStatusPillColors(phase, colors, mode === "dark");
+      const [red, green, blue, alpha] = tint.match(/[\d.]+/g)!.map(Number);
+      expect(alpha).toBe(mode === "dark" ? 0.16 : 0.13);
+      const canvas = colors.background.slice(1).match(/../g)!;
+      const composite = [red, green, blue].map((value, i) =>
+        Math.round(value * alpha + parseInt(canvas[i], 16) * (1 - alpha))
+          .toString(16).padStart(2, "0"),
+      );
+      expect(contrastRatio(ink, "#" + composite.join(""))).toBeGreaterThanOrEqual(4.5);
+    });
+  },
+);

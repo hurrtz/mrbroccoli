@@ -1,15 +1,16 @@
 import { PipelinePhase } from "../../hooks/useVoicePipeline";
-import type { SpeechTransferStage } from "../../services/voicePipeline/types";
+import type { SpeechTransfer } from "../../hooks/voicePipeline/types";
 import { InputMode, Provider, VoiceVisualPhase } from "../../types";
 
 import { TranslateFn } from "./shared";
 
 export interface OrbActivity {
   label: string;
+  busy: boolean;
   provider?: Provider | "device" | null;
 }
 
-export function getOrbActivity({
+export function captionFor({
   phase,
   paused,
   streaming,
@@ -27,37 +28,34 @@ export function getOrbActivity({
   searchProvider?: Provider | null;
   speechInputProvider?: OrbActivity["provider"];
   speechOutputProvider?: Provider | null;
-  speechTransfer?: SpeechTransferStage | null;
+  speechTransfer?: SpeechTransfer | null;
   t: TranslateFn;
 }): OrbActivity {
   switch (phase) {
     case "recording":
-      return { label: t("orbRecording") };
+      return { busy: true, label: t("orbRecording") };
     case "transcribing":
-      return { label: t("orbTranscribing"), provider: speechInputProvider };
+      return { busy: true, label: t("orbTranscribing"), provider: speechInputProvider };
     case "searching":
-      return { label: t("orbSearching"), provider: searchProvider };
+      return { busy: true, label: t("orbSearching"), provider: searchProvider };
     case "thinking-briefly":
-      return { label: t("orbReceivingPrompt"), provider: replyProvider };
+      return { busy: true, label: t("orbThinking"), provider: replyProvider };
     case "thinking":
       return {
+        busy: true,
         label: t(streaming ? "orbAnswering" : "orbThinking"),
         provider: replyProvider,
       };
     case "synthesizing":
-      if (speechOutputProvider && speechTransfer) {
-        return {
-          label: t(
-            speechTransfer === "sending-text" ? "orbReceivingText" : "orbSendingAudio",
-          ),
-          provider: speechOutputProvider,
-        };
-      }
-      return { label: t("orbPreparingSpeech") };
+      return {
+        busy: true,
+        label: t("orbPreparingSpeech"),
+        provider: speechTransfer ? speechTransfer.provider : speechOutputProvider,
+      };
     case "speaking":
-      return { label: t(paused ? "orbPaused" : "orbPlaying") };
+      return { busy: !paused, label: t(paused ? "orbPaused" : "orbPlaying") };
     case "idle":
-      return { label: t("orbReady") };
+      return { busy: false, label: t("orbReady") };
   }
 }
 

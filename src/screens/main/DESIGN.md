@@ -249,13 +249,14 @@ and the next clip boundary. Pausing freezes the current interpolation and
 resuming covers only the remaining distance. The player owns the paused state
 even after the network pipeline returns to idle.
 
-The activity line puts the responsible provider first in the locale's reading
-order. Transcription uses the captured speech-input route, search uses its own
-provider, and prompt receipt, thinking and streaming use the reply or active
-Council provider. Speech transfers identify
-the provider that receives text and returns audio. Native synthesis and cached
-audio use the local preparation and playback states. The recording timer is
-available on the button as a screen-reader value.
+The status pill shares the orb's phase colour. Prompt receipt and thinking
+share a label and keep their blue and violet colours. Speech preparation
+and transfers use a single label and the active synthesis route, including
+fallbacks. Search uses its own provider and Council uses the active reply
+provider. The pill's marker pulses while busy. Caption and colour changes
+crossfade over 150ms and the container animates to its content width.
+Reduce Motion disables these effects. Screen readers hear the provider
+followed by the action once per visible state change.
 
 The isolated `.maestro` screenshot identity may replace the visual phase and
 ring fractions with validated deterministic values. That override enters
@@ -316,10 +317,8 @@ Hands free at the trailing edge. Equal outer flex groups hold that centre; on
 narrow portrait rows two decorative hairlines separate the groups. Compact
 icon-only layouts retain their shorter centred row. Flexbox centers the complete
 orb-or-composer plus composing row rather than assigning tall-screen surplus
-between those parts. The status and footer each have 18pt of separation from
-the stage including its 2pt child gap. When the status row is reserved, the pager
-also mirrors the transport controls' extension below the ring above it. On
-short screens it gives that extra space back to the orb first. A route notice
+between those parts. The status pill sits 20pt above the ring. The footer sits
+18pt below the transport, including the stage's 2pt child gap. A route notice
 can sit between the primary action and next-turn controls. The text composer
 replaces the orb
 rather than adding a competing call to action. Chevron selection and swipe

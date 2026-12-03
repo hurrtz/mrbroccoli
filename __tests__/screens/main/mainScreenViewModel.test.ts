@@ -164,10 +164,27 @@ describe("getMainScreenViewModel", () => {
       ttsProvider: "openai",
     });
     expect(view.activity).toMatchObject({
-      label: "orbSendingAudio",
+      label: "orbPreparingSpeech",
       provider: "gemini",
     });
   });
+
+  it.each([null, "sending-text", "receiving-audio"] as const)(
+    "keeps the synthesis caption stable during %s", (stage) => {
+      const base = {
+        activeConversation: null, isRecording: false, model: "model",
+        pipelinePhase: "synthesizing" as const, provider: "anthropic" as const,
+        player: { isActivelyPlaying: false, isPlaybackPaused: false, isPlaying: false },
+        settings: { ...DEFAULT_SETTINGS, ttsMode: "provider" as const },
+        streamingText: "", t, ttsProvider: "elevenlabs" as const,
+      };
+      const transfer = stage ? { stage, provider: "elevenlabs" as const } : null;
+      expect(getMainScreenViewModel({ ...base, speechTransfer: transfer }).activity)
+        .toEqual({ busy: true, label: "orbPreparingSpeech", provider: "elevenlabs" });
+      expect(getMainScreenViewModel({ ...base, speechTransfer: { stage: null, provider: null } }).activity.provider)
+        .toBeNull();
+    },
+  );
 
   it("uses the captured STT provider and the active Council synthesizer across settings changes", () => {
     const base = {
@@ -199,6 +216,17 @@ describe("getMainScreenViewModel", () => {
       overEstimate: false,
       provider: "openai" as const,
     };
+    const search = getMainScreenViewModel({
+      ...base,
+      pipelinePhase: "searching",
+      settings: { ...base.settings, webSearchProvider: "gemini" },
+      phaseProgress: { ...progress, phase: "searching", provider: "openai" },
+    });
+    expect(search.activity.provider).toBe("openai");
+    expect(getMainScreenViewModel({
+      ...base, pipelinePhase: "searching",
+      settings: { ...base.settings, webSearchProvider: "gemini" },
+    }).activity.provider).toBe("gemini");
     const stt = getMainScreenViewModel({
       ...base,
       pipelinePhase: "transcribing",

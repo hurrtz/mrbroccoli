@@ -4,17 +4,17 @@ import { AccessibilityInfo, Keyboard, StyleSheet, View } from "react-native";
 
 import { Circle } from "react-native-svg";
 
-import { OrbSatellite } from "../../../src/design-system/OrbSatellite";
 import { PROVIDER_LABELS } from "../../../src/constants/models";
 import { MainScreenVoiceStage } from "../../../src/screens/main/MainScreenVoiceStage";
 import { TranslateFn } from "../../../src/screens/main/shared";
+import { useReducedMotion } from "../../../src/hooks/useReducedMotion";
 import { ThemeProvider } from "../../../src/theme/ThemeContext";
 import { darkColors, lightColors } from "../../../src/theme/colors";
 
 const hiddenIconQuery = { includeHiddenElements: true } as const;
 
 jest.mock("../../../src/hooks/useReducedMotion", () => ({
-  useReducedMotion: () => false,
+  useReducedMotion: jest.fn(() => false),
 }));
 
 jest.mock("react-native-gesture-handler", () => {
@@ -76,11 +76,15 @@ jest.mock("react-native-reanimated", () => {
   return {
     __esModule: true,
     default: {
+      Text: require("react-native").Text,
       View,
       createAnimatedComponent: (component: unknown) => component,
     },
     cancelAnimation: jest.fn(),
     Easing: { linear: jest.fn() },
+    FadeIn: { duration: jest.fn() },
+    FadeOut: { duration: jest.fn() },
+    LinearTransition: { duration: jest.fn() },
     runOnJS: (callback: (...args: unknown[]) => unknown) => callback,
     useAnimatedProps: (factory: () => unknown) => factory(),
     useAnimatedStyle: (factory: () => unknown) => factory(),
@@ -176,7 +180,7 @@ describe("MainScreenVoiceStage composer", () => {
   it("keeps the ready caption and stage geometry when switching to the text composer", () => {
     const screen = renderStage(
       <MainScreenVoiceStage
-        {...createProps({ activity: { label: "ready" }, footer: <View /> })}
+        {...createProps({ activity: { busy: false, label: "Ready" }, footer: <View /> })}
       />,
     );
     const viewport = screen.getByTestId("voice-text-input-viewport");
@@ -187,33 +191,33 @@ describe("MainScreenVoiceStage composer", () => {
       StyleSheet.flatten(screen.getByTestId(id).props.style);
     const initialTop = styleOf("voice-text-input-pager-shell").top;
     const initialViewport = styleOf("voice-text-input-viewport");
-    expect(screen.getByLabelText("ready")).toBeVisible();
+    expect(screen.getByLabelText("Ready")).toBeVisible();
 
     fireEvent.press(screen.getByTestId("pager-chevron-right"));
     expect(screen.getByPlaceholderText("Type a message")).toBeVisible();
-    expect(screen.getByLabelText("ready")).toBeVisible();
+    expect(screen.getByLabelText("Ready")).toBeVisible();
     expect(styleOf("voice-text-input-pager-shell").top).toBe(initialTop);
     expect(styleOf("voice-text-input-viewport")).toEqual(initialViewport);
     fireEvent.press(screen.getByTestId("pager-chevron-left"));
     expect(screen.getByTestId("voice-orb-idle")).toBeVisible();
-    expect(screen.getByLabelText("ready")).toBeVisible();
+    expect(screen.getByLabelText("Ready")).toBeVisible();
   });
 
   it.each([
-    { stageHeight: 111, lineHeight: 24, fitsWithoutScrolling: true },
+    { stageHeight: 116, lineHeight: 24, fitsWithoutScrolling: true },
     { stageHeight: 111, lineHeight: 72, fitsWithoutScrolling: false },
   ])("keeps a focused draft below its $lineHeight pt caption on a folded phone", ({
     stageHeight, lineHeight, fitsWithoutScrolling,
   }) => {
     const screen = renderStage(
       <MainScreenVoiceStage
-        {...createProps({ activity: { label: "ready" }, footer: <View /> })}
+        {...createProps({ activity: { busy: false, label: "Ready" }, footer: <View /> })}
       />,
     );
     const stage = screen.getByTestId("voice-text-input-stage");
     const layoutAt = (height: number) => ({ nativeEvent: { layout: { height, width: 350 } } });
     fireEvent(stage, "layout", layoutAt(385));
-    fireEvent(screen.getByText("ready"), "layout", layoutAt(lineHeight));
+    fireEvent(screen.getByTestId("orb-activity"), "layout", layoutAt(lineHeight + 12));
     fireEvent(screen.getByTestId("voice-text-input-footer"), "layout", layoutAt(61));
     fireEvent.press(screen.getByTestId("pager-chevron-right"));
     const input = screen.getByTestId("voice-text-input");
@@ -227,7 +231,7 @@ describe("MainScreenVoiceStage composer", () => {
     expect(content.justifyContent).toBe("flex-start");
     const caption = StyleSheet.flatten(screen.getByTestId("orb-activity").props.style);
     const field = StyleSheet.flatten(screen.getByTestId("text-input-surface").props.style);
-    const fieldTop = 2 * caption.paddingVertical + lineHeight + caption.marginBottom + content.gap;
+    const fieldTop = 2 * caption.paddingVertical + lineHeight + 4 + content.gap;
     expect(fieldTop).toBeGreaterThan(lineHeight);
     expect(fieldTop + field.height <= stageHeight).toBe(fitsWithoutScrolling);
     expect(field.height).toBeGreaterThanOrEqual(68);
@@ -239,13 +243,13 @@ describe("MainScreenVoiceStage composer", () => {
     expect(stage.props.scrollEnabled).toBe(false);
     expect(screen.getByTestId("voice-text-input")).toBe(input);
     expect(input.props.value).toBe("Draft");
-    expect(screen.getByLabelText("ready")).toBeVisible();
+    expect(screen.getByLabelText("Ready")).toBeVisible();
   });
 
   it("keeps the typed turn's provider labels and reserves the caption row during speech", () => {
     const props = createProps({
       initialInputSurface: "text",
-      activity: { label: "ready" },
+      activity: { busy: false, label: "Ready" },
       footer: <View />,
     });
     const screen = renderStage(<MainScreenVoiceStage {...props} />);
@@ -256,16 +260,16 @@ describe("MainScreenVoiceStage composer", () => {
     const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
     try {
       for (const [phase, label, provider] of [
-        ["thinking-briefly", "receives", "openai"],
-        ["searching", "searches online", "gemini"],
-        ["thinking", "thinks", "anthropic"],
-        ["thinking", "responds", "anthropic"],
+        ["thinking-briefly", "Thinks", "anthropic"],
+        ["searching", "Searches the web", "gemini"],
+        ["thinking", "Thinks", "anthropic"],
+        ["thinking", "Responds", "anthropic"],
       ] as const) {
         screen.rerender(
-          <MainScreenVoiceStage {...props} isActive visualPhase={phase} activity={{ label, provider }} />,
+          <MainScreenVoiceStage {...props} isActive visualPhase={phase} activity={{ busy: true, label, provider }} />,
         );
         const caption = screen.getByTestId("orb-activity");
-        expect(caption.props.accessibilityLabel).toBe(`${PROVIDER_LABELS[provider]} ${label}`);
+        expect(caption.props.accessibilityLabel).toBe(`${PROVIDER_LABELS[provider]} ${label.toLowerCase()}`);
         expect(within(caption).getByTestId(`provider-icon-${provider}`, hiddenIconQuery))
           .toBeTruthy();
       }
@@ -274,61 +278,82 @@ describe("MainScreenVoiceStage composer", () => {
         ["recording", "listening"],
         ["transcribing", "transcribes"],
         ["synthesizing", "preparing speech"],
-        ["synthesizing", "receives text"],
-        ["synthesizing", "sends audio"],
+        ["synthesizing", "Vertont"],
         ["speaking", "playing"],
         ["speaking", "pause"],
       ] as const) {
         screen.rerender(
-          <MainScreenVoiceStage {...props} isActive visualPhase={phase} activity={{ label }} />,
+          <MainScreenVoiceStage {...props} isActive visualPhase={phase} activity={{ busy: true, label }} />,
         );
         expect(screen.queryByText(label)).toBeNull();
         expect(screen.queryByTestId("orb-activity")).toBeNull();
         const reservedRow = screen.getByTestId("orb-activity", { includeHiddenElements: true });
-        expect(StyleSheet.flatten(reservedRow.props.style)).toEqual(captionStyle);
+        expect(StyleSheet.flatten(reservedRow.props.style).minHeight).toBe(captionStyle.minHeight);
         expect(viewportStyle()).toEqual(initialViewport);
       }
       expect(announce).not.toHaveBeenCalled();
       screen.rerender(<MainScreenVoiceStage {...props} />);
-      expect(screen.getByLabelText("ready")).toBeVisible();
+      expect(screen.getByLabelText("Ready")).toBeVisible();
     } finally {
+      announce.mockRestore();
+    }
+  });
+
+  it("announces thinking once across internal phases and honours Reduce Motion", () => {
+    const props = createProps({
+      activity: { label: "Ready", busy: false }, footer: <View />,
+    });
+    const screen = renderStage(<MainScreenVoiceStage {...props} />);
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+    const thinking = { label: "Thinks", provider: "anthropic" as const, busy: true };
+    const markerStyle = () => StyleSheet.flatten(screen.getByTestId("orb-activity-marker").props.style);
+    try {
+      expect(markerStyle()?.animationName).toBeUndefined();
+      screen.rerender(<MainScreenVoiceStage {...props} visualPhase="thinking-briefly" activity={thinking} />);
+      expect(markerStyle()).toMatchObject({ animationDuration: 1100, animationIterationCount: "infinite" });
+      jest.mocked(useReducedMotion).mockReturnValue(true);
+      screen.rerender(<MainScreenVoiceStage {...props} visualPhase="thinking" activity={thinking} />);
+      expect(announce.mock.calls).toEqual([["Anthropic thinks"]]);
+      expect(markerStyle()?.animationName).toBeUndefined();
+    } finally {
+      jest.mocked(useReducedMotion).mockReturnValue(false);
       announce.mockRestore();
     }
   });
 
   it("shows ready on a usable text composer when only the microphone route is unavailable", () => {
     const props = createProps({
-      activity: { label: "ready" },
+      activity: { busy: false, label: "Ready" },
       voiceInputUnavailableMessage: "Use the text composer",
     });
     const screen = renderStage(<MainScreenVoiceStage {...props} />);
-    expect(screen.queryByText("ready")).toBeNull();
+    expect(screen.queryByText("Ready")).toBeNull();
     fireEvent.press(screen.getByTestId("pager-chevron-right"));
-    expect(screen.getByLabelText("ready")).toBeVisible();
+    expect(screen.getByLabelText("Ready")).toBeVisible();
     screen.rerender(
       <MainScreenVoiceStage {...props} promptBlockedMessage="Configure a reply model" />,
     );
-    expect(screen.queryByText("ready")).toBeNull();
+    expect(screen.queryByText("Ready")).toBeNull();
     expect(screen.getByTestId("prompt-blocked-notice")).toBeVisible();
   });
 
   it("names the provider before the action and keeps capture time on the button for screen readers", () => {
     const screen = renderStage(<MainScreenVoiceStage {...createProps({
-      activity: { label: "searches online", provider: "gemini" },
+      activity: { busy: true, label: "searches online", provider: "gemini" },
       isActive: true, visualPhase: "searching",
     })} />);
     expect(within(screen.getByTestId("orb-activity")).getByTestId("provider-icon-gemini", hiddenIconQuery)).toBeTruthy();
     expect(screen.getByTestId("orb-activity").props.accessibilityLabel)
       .toBe(`${PROVIDER_LABELS.gemini} searches online`);
     screen.rerender(<MainScreenVoiceStage {...createProps({
-      activity: { label: "transcribes", provider: "device" },
+      activity: { busy: true, label: "transcribes", provider: "device" },
       isActive: true, visualPhase: "transcribing",
     })} />);
-    expect(within(screen.getByTestId("orb-activity")).getByTestId("orb-activity-device-icon", hiddenIconQuery)).toBeTruthy();
+    expect(within(screen.getByTestId("orb-activity")).getByTestId("orb-activity-dot", hiddenIconQuery)).toBeTruthy();
     const now = jest.spyOn(Date, "now").mockReturnValue(200_000);
     try {
       screen.rerender(<MainScreenVoiceStage {...createProps({
-        activity: { label: "listening" }, isActive: true, visualPhase: "recording",
+        activity: { busy: true, label: "listening" }, isActive: true, visualPhase: "recording",
         recordingStartedAtMs: 20_000, recordingMaxMs: 900_000,
       })} />);
       expect(screen.queryByText("12:00 left")).toBeNull();
@@ -400,7 +425,7 @@ describe("MainScreenVoiceStage composer", () => {
     const screen = renderStage(
       <MainScreenVoiceStage
         {...createProps({
-          activity: { label: "listening" },
+          activity: { busy: true, label: "listening" },
           footer: <View testID="landscape-stage-controls" />,
           isActive: true,
           layout: "landscape",
@@ -418,46 +443,21 @@ describe("MainScreenVoiceStage composer", () => {
     expect(orb.height).toBeGreaterThanOrEqual(44);
   });
 
-  it("doubles the control caption size above the orb and mirrors the lower clearance as space permits", () => {
-    const screen = renderStage(
-      <MainScreenVoiceStage
-        {...createProps({
-          activity: { label: "ready" },
-          footer: <OrbSatellite icon="image" label="Image" />,
-        })}
-      />,
-    );
-    const viewport = screen.getByTestId("voice-text-input-viewport");
-    const styleOf = (testID: string) =>
-      StyleSheet.flatten(screen.getByTestId(testID).props.style);
-    expect(styleOf("orb-activity")).toMatchObject({
-      alignItems: "center",
-      paddingVertical: 12,
-      marginBottom: styleOf("voice-text-input-footer").marginTop,
+  it("centres a single-line 32pt pill with 20pt clearance to the ring", () => {
+    const screen = renderStage(<MainScreenVoiceStage {...createProps({
+      activity: { label: "Bereit", busy: false }, footer: <View />,
+    })} />);
+    const pill = screen.getByTestId("orb-activity");
+    expect(StyleSheet.flatten(pill.props.style)).toMatchObject({
+      alignSelf: "center", minHeight: 32, paddingStart: 11, paddingEnd: 14, gap: 8,
     });
-    const { textTransform, ...captionStyle } = StyleSheet.flatten(screen.getByText("Image").props.style);
-    const statusStyle = StyleSheet.flatten(screen.getByText("ready").props.style);
-    expect(textTransform).toBe("uppercase");
-    expect(statusStyle).toMatchObject({
-      ...captionStyle,
-      fontSize: captionStyle.fontSize * 2,
-      lineHeight: captionStyle.lineHeight * 2,
-    });
-    expect(statusStyle.textTransform).toBeUndefined();
-    const transportHeight = styleOf("orb-transport-idle").height;
-    const orbSize = styleOf("voice-orb-idle").height;
-    const lowerClearance = transportHeight - orbSize;
-    expect(lowerClearance).toBeGreaterThan(0);
-
-    for (const availableSpace of [lowerClearance, 10, 0]) {
-      fireEvent(viewport, "layout", {
-        nativeEvent: {
-          layout: { height: transportHeight + availableSpace, width: 390 },
-        },
-      });
-      expect(styleOf("voice-text-input-pager-shell").top).toBe(availableSpace);
-      expect(styleOf("voice-orb-idle").height).toBe(orbSize);
-    }
+    const text = screen.getByText("Bereit");
+    expect(text.props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(text.props.style)).toMatchObject({ fontSize: 14, fontWeight: "600" });
+    const stage = screen.getByTestId("voice-text-input-stage");
+    expect(StyleSheet.flatten(screen.getByTestId("orb-activity-row").props.style).marginBottom +
+      StyleSheet.flatten(stage.props.contentContainerStyle).gap).toBe(20);
+    expect(StyleSheet.flatten(screen.getByTestId("voice-text-input-pager-shell").props.style).top).toBe(0);
   });
 
   it("rests on the voice orb as the screen's one loud element", () => {

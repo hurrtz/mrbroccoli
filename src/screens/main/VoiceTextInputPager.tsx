@@ -7,7 +7,7 @@ import {
   View,
 } from "react-native";
 
-import { ProviderIcon } from "../../components/ProviderIcon";
+import { StatusPill } from "./StatusPill";
 import { PROVIDER_LABELS } from "../../constants/models";
 import { MIN_ICON_TOUCH_TARGET, PhosphorIcon } from "../../design-system/PhosphorIcon";
 import {
@@ -93,7 +93,7 @@ export function VoiceTextInputPager({
 }: VoiceTextInputPagerProps) {
   const [viewportHeight, setViewportHeight] = React.useState(0);
   const [stageHeight, setStageHeight] = React.useState(0);
-  const [activityTextHeight, setActivityTextHeight] = React.useState(0);
+  const [pillHeight, setPillHeight] = React.useState(0);
   const [footerHeight, setFooterHeight] = React.useState(0);
   const pager = useInputSurfacePager({
     disabled,
@@ -155,15 +155,9 @@ export function VoiceTextInputPager({
   const visibleActivity =
     reserveActivityRow && surfaceShowsPhase ? activity : undefined;
   const provider = visibleActivity?.provider;
-  const activityLineHeight = Math.max(
-    activityTextHeight,
-    styles.activityText.lineHeight,
-  );
+  const activityHeight = Math.max(32, pillHeight);
   const activityFootprint = reserveActivityRow
-    ? activityLineHeight +
-      2 * styles.activity.paddingVertical +
-      styles.activity.marginBottom +
-      styles.root.gap
+    ? activityHeight + styles.activity.marginBottom + styles.root.gap
     : 0;
   const footerFootprint = footer
     ? footerHeight + styles.footer.marginTop + styles.root.gap
@@ -173,10 +167,7 @@ export function VoiceTextInputPager({
     stageHeight > 0 &&
     stageHeight < activityFootprint + styles.viewportFlexible.minHeight + footerFootprint;
   const compactActivityFootprint = reserveActivityRow
-    ? activityLineHeight +
-      2 * styles.activityTyping.paddingVertical +
-      styles.activityTyping.marginBottom +
-      styles.root.gap
+    ? activityHeight + styles.activityTyping.marginBottom + styles.root.gap
     : 0;
   const typingViewportHeight = Math.max(
     MIN_TYPING_VIEWPORT_HEIGHT,
@@ -185,50 +176,32 @@ export function VoiceTextInputPager({
       stageHeight - compactActivityFootprint,
     ),
   );
-  const balanceActivity = reserveActivityRow && Boolean(footer);
-  // The transport keys extend below the orb. Mirror their footprint above it
-  // when there is room, giving space back to the controls on short screens.
-  const maximumViewportHeight =
-    maximumTransportLayout.height +
-    (balanceActivity ? maximumTransportLayout.height - maxOrbSize : 0);
-  const transportHeight = getOrbTransportLayout(
-    stageSize, showTransportLabels,
-  ).height;
-  const spaceAboveOrb = !compactTyping && balanceActivity
-    ? Math.min(
-        transportHeight - stageSize,
-        Math.max(0, (viewportHeight || maximumViewportHeight) - transportHeight),
-      )
-    : 0;
-  const contentStyle = [styles.viewportContent, { top: spaceAboveOrb }];
-  const providerName = provider === "device"
-    ? t("onDeviceSpeech")
-    : provider ? PROVIDER_LABELS[provider] : "";
-  const spokenStatus = [providerName, visibleActivity?.label]
-    .filter(Boolean).join(" ");
-  const announcement =
-    spokenStatus || (!activity && !textSelected ? statusLabel : "");
-  const previousStatus = React.useRef(announcement);
+  const maximumStageSize = fitOrbTransportSize({
+    availableHeight: maximumTransportLayout.height,
+    availableWidth: pager.pageWidth || maximumTransportLayout.width,
+    labels: showTransportLabels,
+    maximum: maxOrbSize,
+    minimum: showTransportLabels ? 120 : MIN_ICON_TOUCH_TARGET,
+  });
+  const maximumViewportHeight = getOrbTransportLayout(maximumStageSize, showTransportLabels).height;
+  const contentStyle = styles.viewportContent;
+  const providerName = provider && provider !== "device" ? PROVIDER_LABELS[provider] : "";
+  const caption = visibleActivity?.label ?? "";
+  const spokenStatus = providerName && caption
+    ? `${providerName} ${caption.charAt(0).toLowerCase()}${caption.slice(1)}`
+    : caption;
+  const announcement = spokenStatus || (!activity && !textSelected ? statusLabel : "");
+  const visibleState = caption || (!activity && !textSelected ? statusLabel : "");
+  const previousState = React.useRef(visibleState);
   React.useEffect(() => {
-    if (previousStatus.current === announcement) return;
-    previousStatus.current = announcement;
+    if (previousState.current === visibleState) return;
+    previousState.current = visibleState;
     if (announcement) AccessibilityInfo.announceForAccessibility(announcement);
-  }, [announcement]);
+  }, [announcement, visibleState]);
   const recordingTime = progress.recordingSecondsLeft;
   const timeLabel = recordingTime === undefined
     ? null
     : t("orbTimeRemaining", { time: formatCountdown(recordingTime) });
-  const providerIcon = provider === "device" ? (
-    <PhosphorIcon
-      color={colors.textSecondary}
-      name="cpu"
-      size="compact"
-      testID="orb-activity-device-icon"
-    />
-  ) : provider ? (
-    <ProviderIcon provider={provider} color={colors.textSecondary} size="compact" />
-  ) : null;
-
   const handleViewportLayout = (
     event: Parameters<typeof pager.handleLayout>[0],
   ) => {
@@ -259,28 +232,14 @@ export function VoiceTextInputPager({
       testID="voice-text-input-stage"
     >
       {reserveActivityRow ? (
-        <View
-          accessible={Boolean(visibleActivity)}
-          accessibilityElementsHidden={!visibleActivity}
-          accessibilityLabel={spokenStatus || undefined}
-          importantForAccessibility={visibleActivity ? "auto" : "no-hide-descendants"}
-          style={[
-            styles.activity,
-            compactTyping && styles.activityTyping,
-            { direction: rtl ? "rtl" : "ltr" },
-          ]}
-          testID="orb-activity"
-        >
-          {providerIcon}
-          <Text
-            onLayout={(event) =>
-              setActivityTextHeight(event.nativeEvent.layout.height)
-            }
-            style={[styles.activityText, { color: colors.textSecondary }]}
-          >
-            {/* A blank line follows Dynamic Type even when this phase has no caption. */}
-            {visibleActivity?.label ?? "\u00a0"}
-          </Text>
+        <View testID="orb-activity-row" style={compactTyping ? styles.activityTyping : styles.activity}>
+          <StatusPill
+            activity={visibleActivity}
+            phase={visualPhase}
+            spokenStatus={spokenStatus}
+            rtl={rtl}
+            onHeightChange={setPillHeight}
+          />
         </View>
       ) : null}
       <View
@@ -325,7 +284,7 @@ export function VoiceTextInputPager({
           onTextMessageChange={pager.handleTextMessageChange}
           pageWidth={pager.pageWidth}
           viewportHeight={
-            compactTyping ? typingViewportHeight : Math.max(0, viewportHeight - spaceAboveOrb)
+            compactTyping ? typingViewportHeight : viewportHeight
           }
           panGesture={pager.panGesture}
           promptBlockedMessage={promptBlockedMessage}

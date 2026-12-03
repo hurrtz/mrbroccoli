@@ -1,41 +1,35 @@
 import { translate } from "../../../src/i18n";
-import { getOrbActivity, getStatusDisplayData } from "../../../src/screens/main/statusSelectors";
+import { captionFor, getStatusDisplayData } from "../../../src/screens/main/statusSelectors";
 
 describe("home activity captions", () => {
-  type ActivityInput = Parameters<typeof getOrbActivity>[0];
+  type ActivityInput = Parameters<typeof captionFor>[0];
   const states: {
     phase: ActivityInput["phase"];
     details?: Partial<Pick<ActivityInput, "paused" | "streaming" | "speechTransfer">>;
     actor?: ActivityInput["replyProvider"];
+    busy: boolean;
     de: string;
     en: string;
   }[] = [
-    { phase: "idle", de: "bereit", en: "ready" },
-    { phase: "recording", de: "höre zu", en: "listening" },
-    { phase: "transcribing", actor: "elevenlabs", de: "transkribiert", en: "transcribes" },
-    { phase: "thinking-briefly", actor: "anthropic", de: "empfängt", en: "receives" },
-    { phase: "searching", actor: "gemini", de: "sucht online", en: "searches online" },
-    { phase: "thinking", actor: "anthropic", de: "denkt nach", en: "thinks" },
-    {
-      phase: "thinking", details: { streaming: true }, actor: "anthropic",
-      de: "antwortet", en: "responds",
-    },
-    { phase: "synthesizing", de: "bereite Sprache vor", en: "preparing speech" },
-    {
-      phase: "synthesizing", details: { speechTransfer: "sending-text" }, actor: "openai",
-      de: "empfängt Text", en: "receives text",
-    },
-    {
-      phase: "synthesizing", details: { speechTransfer: "receiving-audio" }, actor: "openai",
-      de: "sendet Audio", en: "sends audio",
-    },
-    { phase: "speaking", de: "spiele ab", en: "playing" },
-    { phase: "speaking", details: { paused: true }, de: "Pause", en: "pause" },
+    { phase: "idle", busy: false, de: "Bereit", en: "Ready" },
+    { phase: "recording", busy: true, de: "Hört zu", en: "Listens" },
+    { phase: "transcribing", actor: "elevenlabs", busy: true, de: "Transkribiert", en: "Transcribes" },
+    { phase: "searching", actor: "gemini", busy: true, de: "Sucht im Web", en: "Searches the web" },
+    { phase: "thinking-briefly", actor: "anthropic", busy: true, de: "Denkt nach", en: "Thinks" },
+    { phase: "thinking", actor: "anthropic", busy: true, de: "Denkt nach", en: "Thinks" },
+    { phase: "thinking", details: { streaming: true }, actor: "anthropic", busy: true, de: "Antwortet", en: "Responds" },
+    { phase: "synthesizing", actor: "openai", busy: true, de: "Vertont", en: "Voices the reply" },
+    { phase: "synthesizing", details: { speechTransfer: { stage: "sending-text", provider: "gemini" } },
+      actor: "gemini", busy: true, de: "Vertont", en: "Voices the reply" },
+    { phase: "synthesizing", details: { speechTransfer: { stage: "receiving-audio", provider: "gemini" } },
+      actor: "gemini", busy: true, de: "Vertont", en: "Voices the reply" },
+    { phase: "speaking", busy: true, de: "Spricht", en: "Speaks" },
+    { phase: "speaking", details: { paused: true }, busy: false, de: "Pausiert", en: "Paused" },
   ];
 
   it.each(states)('attributes "$en" to the active route in both languages', (state) => {
     for (const language of ["de", "en"] as const) {
-      const activity = getOrbActivity({
+      const activity = captionFor({
         phase: state.phase,
         paused: false,
         streaming: false,
@@ -48,6 +42,7 @@ describe("home activity captions", () => {
       });
       expect(activity.label).toBe(state[language]);
       expect(activity.provider).toBe(state.actor);
+      expect(activity.busy).toBe(state.busy);
     }
   });
 });

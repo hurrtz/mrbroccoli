@@ -1561,11 +1561,15 @@ describe("useVoicePipeline", () => {
       });
     });
     rerender({ ...params, ttsProvider: "openai" });
+    act(() => reportTransfer(null, "gemini"));
+    expect(result.current.speechTransfer).toEqual({ stage: null, provider: "gemini" });
     act(() => reportTransfer("receiving-audio"));
     expect(result.current.speechTransfer).toEqual({
       stage: "receiving-audio",
       provider: "gemini",
     });
+    act(() => reportTransfer(null, null));
+    expect(result.current.speechTransfer).toEqual({ stage: null, provider: null });
     await act(async () => {
       gate.resolve();
       await turn;

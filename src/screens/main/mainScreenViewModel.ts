@@ -10,7 +10,7 @@ import {
 } from "../../types";
 import type { SpeechTransfer } from "../../hooks/voicePipeline/types";
 import type { ReplayPhase } from "../../hooks/useVoicePipeline";
-import { getOrbActivity, getStatusDisplayData } from "./statusSelectors";
+import { captionFor, getStatusDisplayData } from "./statusSelectors";
 import { TranslateFn } from "./shared";
 import { getConversationUsageDisplayData } from "./usageSelectors";
 
@@ -118,7 +118,7 @@ export function getMainScreenViewModel({
 
   return {
     isActive,
-    activity: getOrbActivity({
+    activity: captionFor({
       phase: visualPhase,
       paused: player.isPlaybackPaused,
       streaming: Boolean(streamingText),
@@ -127,8 +127,8 @@ export function getMainScreenViewModel({
       speechInputProvider: phaseProvider === undefined
         ? configuredSpeechInput
         : phaseProvider ?? "device",
-      speechOutputProvider: speechTransfer?.provider,
-      speechTransfer: speechTransfer?.stage,
+      speechOutputProvider: settings.ttsMode === "provider" ? ttsProvider : null,
+      speechTransfer,
       t,
     }),
     lastAssistantReply,

@@ -10,8 +10,9 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
-- The voice and text captions now show the reply provider’s icon with “thinks”
-  while waiting for the first reply text.
+- Voice and text input now show a colour-matched status pill. Nine captions
+  identify the active provider, including web search. The marker pulses while
+  work is in progress and stays still with Reduce Motion.
 
 ## 4.3.0 - 2026-11-21
 
