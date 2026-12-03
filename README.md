@@ -126,8 +126,7 @@ npm run ios:standalone
 
 This builds the Release runtime with embedded JavaScript, installs it as
 `Mr Broccoli Dev` under the `.dev` bundle identifier, and launches it without
-Metro. The dev app uses the checked-in monochrome launcher artwork so it is
-visually distinct from the production app. Use
+Metro. The standalone and Debug builds use the [monochrome iOS icon](assets/appIcon/ios-monochrome.png). Use
 `npm run ios:standalone -- --device <name-or-udid>` when more than one physical
 iPhone is connected.
 
