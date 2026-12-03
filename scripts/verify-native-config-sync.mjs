@@ -700,7 +700,7 @@ assertEqual(
 );
 assertEqual(
   "iOS development app icon content",
-  await pngFingerprint("assets/appIcon/android-monochrome.png"),
+  await pngFingerprint("assets/appIcon/ios-monochrome.png"),
   await pngFingerprint(
     "ios/MrBroccoli/Images.xcassets/AppIconDev.appiconset/App-Icon-Dev-1024x1024@1x.png",
   ),
