@@ -39,7 +39,12 @@ also distinguishes a fresh app container on the same device. A one-time photo
 approval belongs to one dispatch. A content fingerprint includes the local
 installation, message ID, role, text, provider and model. A local branch
 inherits only matching text already released to those recipients. A restored
-conversation begins with its own sharing history.
+conversation begins with its own sharing history. One explicit bulk choice
+updates every currently supported provider/use pair in a single policy write.
+Bulk grants cover supported OpenRouter hosts and Council rosters. Individual
+edits narrow the corresponding grant. Bulk blocking immediately withdraws
+in-flight model authorizations, including one-time grants. Earlier text still
+requires a per-chat release action before a new recipient can see it.
 Ordinary chat history is sanitized to text before routing. Council requires
 permission for the actual group and its final-answer provider, then takes the
 intersection of the eligible histories. Local traces and diagnostics do not

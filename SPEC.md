@@ -173,12 +173,15 @@ precedence, and existing conversations keep their names when opened or restored.
 - On first use, a sheet names each recipient, the data it would receive, and
   the purpose. This applies to new and upgraded installations. Adding an API
   key or selecting a route grants no permission. Settings → Data & privacy →
-  AI sharing lets users ask again, allow, or block individual uses.
+  AI sharing lets users ask again, allow, or block individual uses. Users can
+  also explicitly allow or block all supported model uses on this installation.
+  A model approval sheet offers the same persistent Allow all models action.
+  System speech recognition keeps its own recipient-specific decision.
 - A new reply provider starts with the current prompt. Earlier text must have
   been shared with that same recipient or explicitly released for this chat.
   A photo can be shared once or remembered for photos the user attaches.
   Council members and the final-answer provider receive only common approved
-  context. A roster change requires a fresh decision.
+  context. A new roster requires approval unless the bulk grant covers its members and final writer.
 - Declining cloud replies preserves the draft and access to saved chats,
   export, deletion, and settings. Cloud transcription, spoken playback,
   search, title generation, and excerpts from other chats have separate uses.

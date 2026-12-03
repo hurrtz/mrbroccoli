@@ -6,13 +6,14 @@ import {
   Text,
   useWindowDimensions,
 } from "react-native";
-import { fireEvent } from "@testing-library/react-native";
+import { act, fireEvent } from "@testing-library/react-native";
 import { FullWindowOverlay } from "react-native-screens";
 
 import { translate } from "../../../src/i18n";
 import { AiSharingSheet } from "../../../src/screens/main/AiSharingSheet";
 import {
   resolveAiSharing,
+  setAllModelSharing,
   type AiSharingPending,
   type AiSharingRequest,
 } from "../../../src/services/aiSharing";
@@ -21,6 +22,7 @@ import { renderWithProviders } from "../../test-utils/renderWithProviders";
 jest.mock("../../../src/services/aiSharing", () => ({
   ...jest.requireActual("../../../src/services/aiSharing"),
   resolveAiSharing: jest.fn(async () => undefined),
+  setAllModelSharing: jest.fn(async () => undefined),
 }));
 
 jest.mock("react-native", () => {
@@ -137,6 +139,7 @@ it("discloses the system speech recipient before recognition starts", () => {
     sheet({ required: [], systemSpeech: "apple" }),
   );
   expect(screen.getByText("Voice recordings")).toBeTruthy();
+  expect(screen.queryByTestId("ai-sharing-allow-all")).toBeNull();
   expect(screen.getByText(/Apple/)).toBeTruthy();
   fireEvent.press(screen.getByText("Allow and continue"));
   expect(resolveAiSharing).toHaveBeenCalledWith(7, {
@@ -180,4 +183,11 @@ it("wraps the large Arabic disclosure in a scrollable RTL sheet with labelled ac
       jest.requireActual("react-native").useWindowDimensions,
     );
   }
+});
+
+it("opts into all models in one tap without selecting optional rows", async () => {
+  const screen = renderWithProviders(sheet(req));
+  await act(async () => fireEvent.press(screen.getByTestId("ai-sharing-allow-all")));
+  expect(setAllModelSharing).toHaveBeenCalledWith(true, 7);
+  expect(resolveAiSharing).not.toHaveBeenCalled();
 });

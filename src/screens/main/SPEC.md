@@ -231,7 +231,9 @@ receive already-derived state and callbacks.
 - A named data-sharing sheet opens at the action that first needs permission,
   including voice previews and transcript retries. Council identifies each
   recipient, the exchange of drafts and the final writer. Optional sharing and
-  remembering attached photos start switched off. Cancelling leaves typed
+  remembering attached photos start switched off. Allow all models is a separate
+  one-tap option that saves every supported model use and resumes the pending
+  request. System-only speech prompts retain their recipient-specific choices. Cancelling leaves typed
   text and pending photos in the composer. Retrying a row treats its attached
   photos as this send’s input. Older photos stay out of chat history.
 - A provider entering an existing conversation gets a quiet notice beside

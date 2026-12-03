@@ -53,6 +53,7 @@ export interface AiSharingPending {
   optional: readonly AiSharingNeed[];
 }
 export interface AiSharingSnapshot {
+  allModels?: "allowed" | "denied";
   ready: boolean;
   permissions: AiSharingPermissions;
   systemSpeech?: Record<string, "allowed" | "denied" | "ask">;

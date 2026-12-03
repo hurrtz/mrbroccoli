@@ -91,7 +91,7 @@ is deleted.
 
 Each turn names its reply provider, every Council recipient and the data each
 would receive before a recording, image or prompt leaves the device. A Council
-change requires approval for its roster and final-answer provider. A required
+change requires approval for its roster and final-answer provider, individually or through Allow all models. A required
 permission that is declined ends the turn before accepting the text or image
 draft. When automatic naming is enabled, only the first eligible prompt
 offers title generation to the selected final provider. Search, other

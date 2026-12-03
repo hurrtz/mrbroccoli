@@ -6,7 +6,8 @@ import {
   readInstallationBinding,
 } from "./installation";
 
-import { isRuntimeProviderId } from "../../constants/providers/runtimeState";
+import { modelSharingNeeds } from "./capabilities";
+import { isRuntimeProviderId, RUNTIME_PROVIDER_IDS } from "../../constants/providers/runtimeState";
 import { getOpenRouterHosts } from "../../constants/providers/openRouterHosts";
 import type { Provider } from "../../types";
 import {
@@ -22,6 +23,7 @@ const STORAGE_KEY = "@mrbroccoli/ai-sharing/v1";
 export interface Policy {
   installation: string;
   permissions: AiSharingPermissions;
+  bulkGrants: string[];
   councils: string[];
   hostGrants: string[];
   skippedOptional: string[];
@@ -31,6 +33,7 @@ export interface Policy {
 let policy: Policy = {
   installation: "",
   permissions: {},
+  bulkGrants: [],
   councils: [],
   hostGrants: [],
   skippedOptional: [],
@@ -43,16 +46,16 @@ let snapshot: AiSharingSnapshot = {
 };
 let loading: Promise<void> | undefined;
 let writes = Promise.resolve();
+let bindingInvalidated = false;
 const listeners = new Set<() => void>();
 const revocations = new Map<string, number>();
 type PolicyChange = (previous: Policy) => Policy;
 // Apply withdrawals immediately, including while an older disk write settles.
-const withdrawals = new Map<string, PolicyChange>();
-
-function withWithdrawals(saved: Policy, except?: PolicyChange) {
+const withdrawals = new Set<PolicyChange>();
+function withWithdrawals(saved: Policy, applied?: PolicyChange) {
   let current = saved;
-  for (const change of withdrawals.values()) {
-    if (change !== except) current = change(current);
+  for (const change of withdrawals) {
+    if (change !== applied) current = change(current);
   }
   return current;
 }
@@ -65,8 +68,16 @@ export function subscribeAiSharing(listener: () => void) {
   };
 }
 export function publishAiSharing(change: Partial<AiSharingSnapshot> = {}) {
-  const { permissions, systemSpeech } = getPolicy();
-  snapshot = { ...snapshot, ...change, permissions, systemSpeech };
+  const { permissions, systemSpeech, bulkGrants } = getPolicy();
+  let allModels: AiSharingSnapshot["allModels"];
+  if (modelSharingNeeds.every((need) =>
+    permissions[need.provider]?.[need.purpose] === "allowed" && bulkGrants.includes(needKey(need)),
+  )) {
+    allModels = "allowed";
+  } else if (modelSharingNeeds.every(({ provider, purpose }) => permissions[provider]?.[purpose] === "denied")) {
+    allModels = "denied";
+  }
+  snapshot = { ...snapshot, ...change, permissions, systemSpeech, allModels };
   listeners.forEach((listener) => listener());
 }
 
@@ -107,6 +118,9 @@ async function loadPolicy() {
     policy = {
       installation: device,
       permissions: cleanPermissions(stored.permissions),
+      bulkGrants: Array.isArray(stored.bulkGrants)
+        ? stored.bulkGrants.filter((key) => typeof key === "string")
+        : [],
       councils: Array.isArray(stored.councils)
         ? stored.councils.filter((key) => typeof key === "string")
         : [],
@@ -132,6 +146,7 @@ async function loadPolicy() {
     const fresh = {
       installation,
       permissions: {},
+      bulkGrants: [],
       councils: [],
       hostGrants: [],
       skippedOptional: [],
@@ -155,24 +170,29 @@ export function hydrateAiSharing(): Promise<void> {
   return loading;
 }
 
-export async function updatePolicy(
-  change: PolicyChange,
-  supersededWithdrawal?: PolicyChange,
-) {
-  await hydrateAiSharing();
+export function updatePolicy(change: PolicyChange, withdrawal = false) {
   const write = writes.then(async () => {
-    const next = withWithdrawals(change(policy), supersededWithdrawal);
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    policy = next;
-    if (supersededWithdrawal) {
-      for (const [key, withdrawal] of withdrawals) {
-        if (withdrawal === supersededWithdrawal) withdrawals.delete(key);
+    try {
+      await hydrateAiSharing();
+      const next = withWithdrawals(change(policy), change);
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      if (bindingInvalidated) {
+        // Restore the binding only after the replacement policy is durable.
+        await bindInstallation(next.installation);
+        bindingInvalidated = false;
       }
+      policy = next;
+    } catch (error) {
+      if (withdrawal) {
+        policy = change(policy);
+        bindingInvalidated = true;
+        await invalidateInstallationBinding().catch(() => {});
+      }
+      throw error;
+    } finally {
+      withdrawals.delete(change);
+      publishAiSharing();
     }
-    publishAiSharing({
-      permissions: policy.permissions,
-      systemSpeech: policy.systemSpeech,
-    });
   });
   writes = write.catch(() => {});
   return write;
@@ -188,9 +208,8 @@ export function hasAiSharingPermission(
   const hosts = getOpenRouterHosts(models);
   return (
     hosts.length > 0 &&
-    hosts.every((host) =>
-      policy.hostGrants.includes(host.slugs[0] + "/" + purpose),
-    )
+    (policy.bulkGrants.includes(needKey({ provider, purpose })) ||
+      hosts.every((host) => policy.hostGrants.includes(host.slugs[0] + "/" + purpose)))
   );
 }
 
@@ -199,26 +218,41 @@ export function revocationVersion(key: string) {
 }
 
 function setDecision(
-  key: string,
+  keys: readonly string[],
   allowed: boolean | null,
   change: PolicyChange,
 ) {
   if (!allowed) {
-    revocations.set(key, revocationVersion(key) + 1);
-    withdrawals.set(key, change);
+    for (const key of keys) revocations.set(key, revocationVersion(key) + 1);
+    withdrawals.add(change);
     publishAiSharing();
   }
-  const superseded = withdrawals.get(key);
-  return updatePolicy(change, superseded).catch(async (error: unknown) => {
-    // An older durable grant must not reappear when a withdrawal could not be
-    // written. The next installation handshake will ask again.
-    if (!allowed) await invalidateInstallationBinding().catch(() => {});
-    throw error;
+  return updatePolicy(change, !allowed);
+}
+
+export function setBulkModelPolicy(allowed: boolean, stillRequested: () => boolean) {
+  const keys = RUNTIME_PROVIDER_IDS.flatMap((provider) =>
+    AI_SHARING_PURPOSES.map((purpose) => needKey({ provider, purpose })),
+  );
+  return setDecision(keys, allowed, (previous) => {
+    if (!stillRequested()) return previous;
+    const permissions: AiSharingPermissions = {};
+    for (const { provider, purpose } of modelSharingNeeds) {
+      (permissions[provider] ??= {})[purpose] = allowed ? "allowed" : "denied";
+    }
+    return {
+      ...previous,
+      permissions,
+      bulkGrants: allowed ? modelSharingNeeds.map(needKey) : [],
+      councils: [],
+      hostGrants: [],
+      skippedOptional: [],
+    };
   });
 }
 
 export function setSystemSpeechPermission(id: string, allowed: boolean | null) {
-  return setDecision(id, allowed, (previous) => ({
+  return setDecision([id], allowed, (previous) => ({
     ...previous,
     systemSpeech: {
       ...previous.systemSpeech,
@@ -254,7 +288,7 @@ export function setAiSharingPermission(
   purpose: AiSharingPurpose,
   allowed: boolean | null,
 ) {
-  return setDecision(needKey({ provider, purpose }), allowed, (previous) => ({
+  return setDecision([needKey({ provider, purpose })], allowed, (previous) => ({
     ...previous,
     permissions: {
       ...previous.permissions,
@@ -264,6 +298,7 @@ export function setAiSharingPermission(
           allowed === null ? undefined : allowed ? "allowed" : "denied",
       },
     },
+    bulkGrants: previous.bulkGrants.filter((key) => key !== needKey({ provider, purpose })),
     hostGrants:
       !allowed && provider === "openrouter"
         ? previous.hostGrants.filter((key) => !key.endsWith("/" + purpose))

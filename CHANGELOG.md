@@ -10,6 +10,9 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
+- Allow or block all supported models in one tap under Data & privacy → AI
+  sharing. Choose **Allow all models** in a model approval sheet to continue
+  the current request and remember that choice on this device.
 - Voice and text input now show a colour-matched status pill. Nine captions
   identify the active provider, including web search. The marker pulses while
   work is in progress and stays still with Reduce Motion.

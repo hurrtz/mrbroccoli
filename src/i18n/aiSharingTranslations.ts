@@ -1,6 +1,9 @@
 import type { TranslationParams } from "./types";
 
 const en = {
+  aiSharingAllowAll: "Allow all models",
+  aiSharingBlockAll: "Block all models",
+  aiSharingAllDetail: "Let all supported providers and model hosts use chat text, images and audio for the features you enable, without asking again. You can change individual permissions in AI sharing.",
   aiSharingTitle: "AI sharing",
   aiSharingSettingsDescription:
     "Choose what each provider can receive. Your choices are saved on this device.",
@@ -72,6 +75,9 @@ const en = {
 export const aiSharingTranslations = {
   en,
   de: {
+    aiSharingAllowAll: "Alle Modelle erlauben",
+    aiSharingBlockAll: "Alle Modelle sperren",
+    aiSharingAllDetail: "Alle unterstützten Anbieter und Modellhosts dürfen Chattexte, Bilder und Audio für deine aktivierten Funktionen ohne weitere Nachfrage verwenden. Einzelne Freigaben kannst du unter „KI-Freigaben“ ändern.",
     aiSharingTitle: "KI-Freigaben",
     aiSharingSettingsDescription:
       "Lege fest, was die einzelnen Anbieter erhalten dürfen. Deine Auswahl wird auf diesem Gerät gespeichert.",
@@ -141,6 +147,9 @@ export const aiSharingTranslations = {
       `Für ${provider} ist die Freigabe „${scope}“ gesperrt.`,
   },
   uk: {
+    aiSharingAllowAll: "Дозволити всі моделі",
+    aiSharingBlockAll: "Заблокувати всі моделі",
+    aiSharingAllDetail: "Дозвольте всім підтримуваним постачальникам і хостам моделей використовувати тексти чатів, зображення й аудіо для ввімкнених функцій без повторних запитів. Окремі дозволи можна змінити в налаштуваннях обміну з ШІ.",
     aiSharingTitle: "Доступ для ШІ",
     aiSharingSettingsDescription:
       "Обери, що може отримувати кожен провайдер. Твій вибір зберігається на цьому пристрої.",
@@ -210,6 +219,9 @@ export const aiSharingTranslations = {
       `Для ${provider} вимкнено доступ до категорії «${scope}».`,
   },
   hi: {
+    aiSharingAllowAll: "सभी मॉडल को अनुमति दें",
+    aiSharingBlockAll: "सभी मॉडल को ब्लॉक करें",
+    aiSharingAllDetail: "सभी समर्थित प्रदाता और मॉडल होस्ट चालू सुविधाओं के लिए चैट का टेक्स्ट, चित्र और ऑडियो दोबारा पूछे बिना इस्तेमाल कर सकेंगे। एआई शेयरिंग में अलग-अलग अनुमतियाँ बदल सकते हैं।",
     aiSharingTitle: "एआई के साथ साझाकरण",
     aiSharingSettingsDescription:
       "चुनें कि किस प्रदाता को क्या भेजा जा सकता है। आपकी पसंद इसी डिवाइस पर सहेजी जाती है।",
@@ -279,6 +291,9 @@ export const aiSharingTranslations = {
       `${provider} के लिए “${scope}” साझा करने की अनुमति बंद है।`,
   },
   es: {
+    aiSharingAllowAll: "Permitir todos los modelos",
+    aiSharingBlockAll: "Bloquear todos los modelos",
+    aiSharingAllDetail: "Permite que todos los proveedores y servidores de modelos compatibles usen texto del chat, imágenes y audio para las funciones que actives sin volver a preguntar. Puedes cambiar cada permiso en los ajustes de uso compartido con IA.",
     aiSharingTitle: "Datos compartidos con la IA",
     aiSharingSettingsDescription:
       "Elige qué puede recibir cada proveedor. Tus preferencias se guardan en este dispositivo.",
@@ -348,6 +363,9 @@ export const aiSharingTranslations = {
       `El permiso de ${provider} para «${scope}» está desactivado.`,
   },
   fr: {
+    aiSharingAllowAll: "Autoriser tous les modèles",
+    aiSharingBlockAll: "Bloquer tous les modèles",
+    aiSharingAllDetail: "Autorisez tous les fournisseurs et hébergeurs de modèles pris en charge à utiliser le texte des discussions, les images et l’audio pour les fonctions activées sans redemander votre accord. Chaque autorisation peut être modifiée dans les réglages de partage avec l’IA.",
     aiSharingTitle: "Partage avec l’IA",
     aiSharingSettingsDescription:
       "Choisis ce que chaque fournisseur peut recevoir. Tes choix sont enregistrés sur cet appareil.",
@@ -417,6 +435,9 @@ export const aiSharingTranslations = {
       `Le partage avec ${provider} est désactivé pour « ${scope} ».`,
   },
   it: {
+    aiSharingAllowAll: "Consenti tutti i modelli",
+    aiSharingBlockAll: "Blocca tutti i modelli",
+    aiSharingAllDetail: "Consenti a tutti i fornitori e agli host di modelli supportati di usare testo delle chat, immagini e audio per le funzioni che attivi senza chiedere di nuovo. Puoi cambiare le singole autorizzazioni nelle impostazioni di condivisione con l’IA.",
     aiSharingTitle: "Condivisione con l’IA",
     aiSharingSettingsDescription:
       "Scegli cosa può ricevere ogni fornitore. Le tue preferenze vengono salvate su questo dispositivo.",
@@ -486,6 +507,9 @@ export const aiSharingTranslations = {
       `La condivisione con ${provider} è disattivata per «${scope}».`,
   },
   pt: {
+    aiSharingAllowAll: "Permitir todos os modelos",
+    aiSharingBlockAll: "Bloquear todos os modelos",
+    aiSharingAllDetail: "Permite que todos os fornecedores e serviços de alojamento de modelos compatíveis usem texto das conversas, imagens e áudio nas funcionalidades que ativa, sem voltar a perguntar. Pode alterar cada permissão nas definições de partilha com IA.",
     aiSharingTitle: "Partilha com IA",
     aiSharingSettingsDescription:
       "Escolhe o que cada fornecedor pode receber. As tuas escolhas ficam guardadas neste dispositivo.",
@@ -555,6 +579,9 @@ export const aiSharingTranslations = {
       `A partilha com ${provider} está desativada para «${scope}».`,
   },
   ptBR: {
+    aiSharingAllowAll: "Permitir todos os modelos",
+    aiSharingBlockAll: "Bloquear todos os modelos",
+    aiSharingAllDetail: "Permita que todos os provedores e serviços de hospedagem de modelos compatíveis usem texto das conversas, imagens e áudio nos recursos que você ativar sem perguntar novamente. Você pode alterar cada permissão nas configurações de compartilhamento com IA.",
     aiSharingTitle: "Compartilhamento com IA",
     aiSharingSettingsDescription:
       "Escolha o que cada provedor pode receber. Suas escolhas ficam salvas neste dispositivo.",
@@ -624,6 +651,9 @@ export const aiSharingTranslations = {
       `O compartilhamento com ${provider} está desativado para “${scope}”.`,
   },
   ru: {
+    aiSharingAllowAll: "Разрешить все модели",
+    aiSharingBlockAll: "Заблокировать все модели",
+    aiSharingAllDetail: "Разрешите всем поддерживаемым поставщикам и хостам моделей использовать текст чатов, изображения и аудио для включённых функций без повторных запросов. Отдельные разрешения можно изменить в настройках обмена с ИИ.",
     aiSharingTitle: "Доступ для ИИ",
     aiSharingSettingsDescription:
       "Выбери, что может получать каждый провайдер. Твой выбор сохраняется на этом устройстве.",
@@ -693,6 +723,9 @@ export const aiSharingTranslations = {
       `Для ${provider} отключён доступ к категории «${scope}».`,
   },
   zhCN: {
+    aiSharingAllowAll: "允许所有模型",
+    aiSharingBlockAll: "阻止所有模型",
+    aiSharingAllDetail: "允许所有受支持的提供商和模型托管方在已启用的功能中使用聊天文本、图像和音频，无需再次询问。你可以在 AI 共享设置中更改单项权限。",
     aiSharingTitle: "AI 数据共享",
     aiSharingSettingsDescription:
       "选择每个服务商可以接收哪些数据。你的选择会保存在这台设备上。",
@@ -756,6 +789,9 @@ export const aiSharingTranslations = {
       `已关闭与 ${provider} 共享“${scope}”的权限。`,
   },
   ar: {
+    aiSharingAllowAll: "السماح لجميع النماذج",
+    aiSharingBlockAll: "حظر جميع النماذج",
+    aiSharingAllDetail: "اسمح لجميع مقدّمي الخدمة ومستضيفي النماذج المدعومين باستخدام نص المحادثة والصور والصوت للميزات التي تفعّلها دون السؤال مجددًا. يمكنك تغيير كل إذن في إعدادات المشاركة مع الذكاء الاصطناعي.",
     aiSharingTitle: "المشاركة مع الذكاء الاصطناعي",
     aiSharingSettingsDescription:
       "اختر البيانات التي يمكن لكل مزوّد تلقّيها. تُحفظ اختياراتك على هذا الجهاز.",
@@ -824,6 +860,9 @@ export const aiSharingTranslations = {
       `المشاركة مع \u2068${provider}\u2069 معطّلة لفئة «\u2068${scope}\u2069».`,
   },
   ja: {
+    aiSharingAllowAll: "すべてのモデルを許可",
+    aiSharingBlockAll: "すべてのモデルをブロック",
+    aiSharingAllDetail: "対応するすべてのプロバイダーとモデルのホストが、有効にした機能でチャットのテキスト、画像、音声を以降の確認なしに使用できます。個別の許可はAI共有の設定で変更できます。",
     aiSharingTitle: "AIとのデータ共有",
     aiSharingSettingsDescription:
       "各プロバイダーが受け取れるデータを選べます。設定はこの端末に保存されます。",
@@ -893,6 +932,9 @@ export const aiSharingTranslations = {
       `${provider} との「${scope}」の共有はオフです。`,
   },
   hu: {
+    aiSharingAllowAll: "Minden modell engedélyezése",
+    aiSharingBlockAll: "Minden modell letiltása",
+    aiSharingAllDetail: "Az összes támogatott szolgáltató és modellt üzemeltető szolgáltatás újabb kérdés nélkül használhatja a csevegések szövegét, képeit és hanganyagát az engedélyezett funkciókhoz. Az egyes engedélyeket az AI-megosztás beállításaiban módosíthatod.",
     aiSharingTitle: "Adatmegosztás az MI-vel",
     aiSharingSettingsDescription:
       "Válaszd ki, melyik szolgáltató milyen adatokat kaphat meg. A beállításaidat ezen az eszközön mentem.",
@@ -962,6 +1004,9 @@ export const aiSharingTranslations = {
       `A megosztás le van tiltva ennél a szolgáltatónál (${provider}) a következő kategóriában: ${scope}.`,
   },
   cs: {
+    aiSharingAllowAll: "Povolit všechny modely",
+    aiSharingBlockAll: "Zablokovat všechny modely",
+    aiSharingAllDetail: "Všichni podporovaní poskytovatelé a hostitelé modelů budou moci pro zapnuté funkce používat text chatů, obrázky a zvuk bez dalšího dotazu. Jednotlivá oprávnění můžete změnit v nastavení sdílení s AI.",
     aiSharingTitle: "Sdílení s AI",
     aiSharingSettingsDescription:
       "Vyber, co může každý poskytovatel dostávat. Tvoje volby se ukládají na tomto zařízení.",
@@ -1031,6 +1076,9 @@ export const aiSharingTranslations = {
       `Sdílení s poskytovatelem ${provider} je pro kategorii „${scope}“ vypnuté.`,
   },
   pl: {
+    aiSharingAllowAll: "Zezwól na wszystkie modele",
+    aiSharingBlockAll: "Zablokuj wszystkie modele",
+    aiSharingAllDetail: "Wszyscy obsługiwani dostawcy i operatorzy modeli będą mogli używać tekstu rozmów, obrazów i dźwięku w ramach włączonych funkcji bez ponownego pytania. Poszczególne uprawnienia można zmienić w ustawieniach udostępniania AI.",
     aiSharingTitle: "Udostępnianie dostawcom AI",
     aiSharingSettingsDescription:
       "Wybierz, jakie dane może otrzymywać każdy dostawca. Twoje ustawienia są zapisywane na tym urządzeniu.",
@@ -1100,6 +1148,9 @@ export const aiSharingTranslations = {
       `Udostępnianie dostawcy ${provider} jest wyłączone dla kategorii „${scope}”.`,
   },
   tr: {
+    aiSharingAllowAll: "Tüm modellere izin ver",
+    aiSharingBlockAll: "Tüm modelleri engelle",
+    aiSharingAllDetail: "Desteklenen tüm sağlayıcılar ve model barındırıcıları, etkinleştirdiğiniz özellikler için sohbet metnini, görselleri ve sesi tekrar sormadan kullanabilir. İzinleri yapay zekâ paylaşım ayarlarında ayrı ayrı değiştirebilirsiniz.",
     aiSharingTitle: "Yapay zekâyla paylaşım",
     aiSharingSettingsDescription:
       "Her sağlayıcının hangi verileri alabileceğini seç. Seçimlerin bu cihazda saklanır.",
@@ -1170,6 +1221,9 @@ export const aiSharingTranslations = {
       `${provider} ile “${scope}” paylaşımı kapalı.`,
   },
   sv: {
+    aiSharingAllowAll: "Tillåt alla modeller",
+    aiSharingBlockAll: "Blockera alla modeller",
+    aiSharingAllDetail: "Låt alla leverantörer och modellvärdar som stöds använda chatttext, bilder och ljud för de funktioner du aktiverar utan att fråga igen. Du kan ändra enskilda behörigheter i inställningarna för AI-delning.",
     aiSharingTitle: "Delning med AI",
     aiSharingSettingsDescription:
       "Välj vad varje leverantör får ta emot. Dina val sparas på den här enheten.",
@@ -1239,6 +1293,9 @@ export const aiSharingTranslations = {
       `Delning med ${provider} är avstängd för ”${scope}”.`,
   },
   ur: {
+    aiSharingAllowAll: "تمام ماڈلز کو اجازت دیں",
+    aiSharingBlockAll: "تمام ماڈلز کو بلاک کریں",
+    aiSharingAllDetail: "تمام معاون فراہم کنندگان اور ماڈل ہوسٹس کو فعال خصوصیات کے لیے چیٹ کا متن، تصاویر اور آڈیو دوبارہ پوچھے بغیر استعمال کرنے دیں۔ آپ اے آئی شیئرنگ کی ترتیبات میں ہر اجازت الگ سے تبدیل کر سکتے ہیں۔",
     aiSharingTitle: "اے آئی کے ساتھ اشتراک",
     aiSharingSettingsDescription:
       "منتخب کریں کہ ہر فراہم کنندہ کو کیا بھیجا جا سکتا ہے۔ آپ کا انتخاب اسی ڈیوائس پر محفوظ ہوتا ہے۔",

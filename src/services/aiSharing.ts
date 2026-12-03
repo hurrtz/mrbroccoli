@@ -1,4 +1,5 @@
 export * from "./aiSharing/model";
+export { supportsAiSharingPurpose } from "./aiSharing/capabilities";
 export {
   getAiSharingSnapshot,
   subscribeAiSharing,
@@ -12,6 +13,7 @@ export {
   isAiSharingOptionalSkipped,
   requestAiSharing,
   resolveAiSharing,
+  setAllModelSharing,
 } from "./aiSharing/requests";
 export {
   aiSharingTextMessage,

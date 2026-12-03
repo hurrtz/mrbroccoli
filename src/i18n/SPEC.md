@@ -48,7 +48,8 @@ initial default, but must not permanently couple those settings.
   language checks inside components.
 - `aiSharingTranslations.ts` names what leaves the device and why for each
   provider permission. Consent sheets and the AI sharing settings page use the
-  same labels for each type of data. Provider names, including Council members,
+  same labels for each type of data and the same explanation of the persistent
+  Allow all models action. Provider names, including Council members,
   the final answer provider, and any routing intermediary's model host, are
   inserted at runtime. RTL copy isolates these names from surrounding text.
 - The copy distinguishes permission to send an image once, an ongoing
