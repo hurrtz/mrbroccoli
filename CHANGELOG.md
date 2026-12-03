@@ -12,6 +12,7 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## 4.4.0 - 2026-12-03
 
+- The iOS app icon now shows Mr Broccoli on a plum background.
 - Allow or block all supported models in one tap under Data & privacy → AI
   sharing. Choose **Allow all models** in a model approval sheet to continue
   the current request and remember that choice on this device.
