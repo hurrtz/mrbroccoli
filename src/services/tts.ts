@@ -1,3 +1,4 @@
+import type { SpeechDelivery } from "./tts/delivery";
 import type { SpeechTransferStage } from "./voicePipeline/types";
 import { translate } from "../i18n";
 import {
@@ -77,6 +78,7 @@ function hashTtsCacheValue(value: string) {
 
 function getProviderTtsAudioCacheKey(params: {
   apiKey?: string;
+  delivery?: SpeechDelivery;
   instructions?: string;
   nextText?: string;
   previousText?: string;
@@ -89,6 +91,7 @@ function getProviderTtsAudioCacheKey(params: {
   return hashTtsCacheValue(
     JSON.stringify({
       apiKeyIdentity: hashTtsCacheValue(params.apiKey?.trim() ?? ""),
+      delivery: params.delivery,
       instructions: params.instructions?.trim() ?? "",
       nextText: params.nextText?.trim() ?? "",
       previousText: params.previousText?.trim() ?? "",
@@ -209,6 +212,7 @@ export async function synthesizeSpeech(params: {
   provider?: Provider | null;
   providerModel?: string;
   apiKey?: string;
+  delivery?: SpeechDelivery;
   instructions?: string;
   previousText?: string;
   nextText?: string;
@@ -368,6 +372,7 @@ export async function synthesizeSpeech(params: {
 
   const providerAudioCacheKey = getProviderTtsAudioCacheKey({
     apiKey,
+    delivery: params.delivery,
     instructions,
     nextText,
     previousText,
@@ -429,6 +434,7 @@ export async function synthesizeSpeech(params: {
       provider,
       providerModel,
       apiKey,
+      delivery: params.delivery,
       instructions,
       previousText,
       nextText,

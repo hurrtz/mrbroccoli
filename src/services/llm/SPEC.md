@@ -80,6 +80,7 @@ Its effort field is independent of older Qwen enable-thinking toggles.
 `buildSystemPrompt` combines only explicitly passed layers:
 
 - assistant instructions and requested response style;
+- optional delivery cues for the authorized primary voice model, in both streaming and wait playback;
 - current provider/model identity and spoken-output guidance;
 - compact active-conversation summary;
 - source-labelled past-conversation knowledge;

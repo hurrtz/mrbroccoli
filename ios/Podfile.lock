@@ -1,9 +1,9 @@
 PODS:
   - boost (1.84.0)
   - DoubleConversion (1.1.6)
-  - EXConstants (57.0.24):
+  - EXConstants (57.0.25):
     - ExpoModulesCore
-  - Expo (57.0.33):
+  - Expo (57.0.34):
     - boost
     - DoubleConversion
     - ExpoModulesCore
@@ -35,7 +35,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - ExpoAsset (57.0.21):
+  - ExpoAsset (57.0.22):
     - ExpoModulesCore
   - ExpoAudio (57.0.5):
     - ExpoModulesCore
@@ -53,10 +53,10 @@ PODS:
     - ExpoModulesCore
   - ExpoGlassEffect (57.0.5):
     - ExpoModulesCore
-  - ExpoImageManipulator (57.0.22):
+  - ExpoImageManipulator (57.0.23):
     - ExpoModulesCore
     - SDWebImageWebPCoder
-  - ExpoImagePicker (57.0.21):
+  - ExpoImagePicker (57.0.22):
     - ExpoModulesCore
   - ExpoKeepAwake (57.0.2):
     - ExpoModulesCore
@@ -107,18 +107,18 @@ PODS:
     - RNWorklets
   - ExpoNetwork (57.0.3):
     - ExpoModulesCore
-  - ExpoRouter (57.0.31):
+  - ExpoRouter (57.0.32):
     - ExpoModulesCore
     - RNScreens
   - ExpoSecureStore (57.0.4):
     - ExpoModulesCore
-  - ExpoSharing (57.0.26):
+  - ExpoSharing (57.0.27):
     - ExpoModulesCore
   - ExpoSpeech (57.0.3):
     - ExpoModulesCore
   - ExpoSpeechRecognition (56.0.1):
     - ExpoModulesCore
-  - ExpoSQLite (57.0.5):
+  - ExpoSQLite (57.0.7):
     - ExpoModulesCore
   - ExpoSymbols (57.0.3):
     - ExpoModulesCore
@@ -3612,9 +3612,9 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
-  EXConstants: 3c072d540176acea8cf9b3c41730cc0d22a8b258
-  Expo: bfed1dc163fee279f624f1337cc3bd34971c95e7
-  ExpoAsset: a936cb6daa7a1c1f03c9ecc90e2e8feec2c745eb
+  EXConstants: e59c28e02833575201660b07e9d5b1efd49bfc0f
+  Expo: 5e90a0f8d1cf4b3b11e2b8e18d02525780f6caed
+  ExpoAsset: 3850e1c49906b04d12a8db94a20e4e501ec3ee37
   ExpoAudio: edc9230b788be6f65238a53907d5c176b57a7ce0
   ExpoClipboard: 15b8cc88075d7c50af165ed8fca0a76915903bba
   ExpoCrypto: 20c5dfad9f2c0b7831591fb75397d0c248cf7f8b
@@ -3623,8 +3623,8 @@ SPEC CHECKSUMS:
   ExpoFileSystem: 28778f942725170102f7c6cf4dee05a526ddacd0
   ExpoFont: f8198a952ba2ff53c9b393b5269ea435f232cfc3
   ExpoGlassEffect: 8eb4bd2743a1de43d46bea44b7ddeaf956803b9a
-  ExpoImageManipulator: 39cb15549e89f3fede2fb0cf1f468989756735d3
-  ExpoImagePicker: cd64953ddcfc7b4a2cbc6edd47e0bbdef88ae326
+  ExpoImageManipulator: 198d48c523da755cc23462bf42f435a538d40112
+  ExpoImagePicker: baf6b9ba4d30090c1ec78fb8543b475e47834eee
   ExpoKeepAwake: 72af0b3be3615e59bc819d26061ff4e06b155ee0
   ExpoLinking: 5c609b3f92582a1825bcd6ace633129b11fcaf5d
   ExpoLogBox: 1e498d9b63edb2895cacad690bd1848c0546cf01
@@ -3633,12 +3633,12 @@ SPEC CHECKSUMS:
   ExpoModulesWorklets: a3021e8f3b01c5f9b989ce625782cd296eaaf68f
   ExpoModulesWorkletsAdapter: 718164ff618f6245d9b18479dd46af9210eadc6d
   ExpoNetwork: cc1e19135ba0756bcaaae8b4acc08db427309306
-  ExpoRouter: 142a3417aa4caaa5301e03a984b7e3453611a7ca
+  ExpoRouter: 324aa2e227c7adec909b5dbbc87dfed727bad9f6
   ExpoSecureStore: ff1fd5e073957417ba8f9dec0bebcbd55a60e747
-  ExpoSharing: 082c55b5fa86485659ef51d3dd21d5bbf4d8af16
+  ExpoSharing: 921727745dc3ac445fdd04b00f4829b0a5c9adeb
   ExpoSpeech: ab83f97ede99c65a23fd4c228122deadc430de01
   ExpoSpeechRecognition: 119acf84448579e53f841d040aad76982f945e2d
-  ExpoSQLite: adaed954dfb79969c59491800d1e0058e23b3756
+  ExpoSQLite: a63a5d63e0efda769548138ddc40ba91af8e345b
   ExpoSymbols: 37a3a6e5847edb08b83a5ee04d3b46525e205f00
   ExpoUI: 162ba2d970e9fba2d53d819945c41ed6b529a73f
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6

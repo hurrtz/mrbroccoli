@@ -187,6 +187,8 @@ The final response uses hosted `streamChat`. Local response generation is not
 part of this pipeline. Stream chunks update the transcript only after the
 context-leak guard accepts them.
 
+Only the final reply receives delivery guidance. A text-only turn, a local primary voice, or a declined cloud voice has no cue vocabulary. Playback receives approved cues separately from visible text, persisted history, and native fallback text. Re-synthesis from a saved transcript reads its words with the current voice settings.
+
 When playback is streaming, complete paragraphs enter the TTS queue as they
 arrive. Provider/local synthesis prefetches with bounded concurrency while an
 output chain preserves paragraph order, and the native audio queue serializes
