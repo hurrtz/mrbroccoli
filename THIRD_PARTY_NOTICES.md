@@ -237,35 +237,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### @emnapi/core@1.11.2
-Packages (3): @emnapi/core@1.11.2, @emnapi/runtime@1.11.2, @emnapi/wasi-threads@1.2.2
-
-License: MIT
-
-```text
-MIT License
-
-Copyright (c) 2021-present Toyobayashi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ### @expo-google-fonts/material-symbols@0.4.48
 License: MIT AND Apache-2.0
 
@@ -322,8 +293,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @expo/cli@57.0.34
-Packages (48): @expo/cli@57.0.34, @expo/config-plugins@57.0.13, @expo/config@57.0.11, @expo/devtools@57.0.1, @expo/dom-webview@57.0.1, @expo/expo-modules-macros-plugin@0.6.1, @expo/fingerprint@0.20.16, @expo/image-utils@0.11.7, @expo/inline-modules@0.1.9, @expo/json-file@11.0.1, @expo/json-file@11.2.1, @expo/local-build-cache-provider@57.0.10, @expo/log-box@57.0.5, @expo/metro-config@57.0.14, @expo/metro-file-map@57.0.5, @expo/metro-runtime@57.0.18, @expo/osascript@2.8.1, @expo/package-manager@1.14.2, @expo/plist@0.8.2, @expo/prebuild-config@57.0.21, @expo/router-server@57.0.15, babel-preset-expo@57.0.17, expo-asset@57.0.21, expo-audio@57.0.5, expo-clipboard@57.0.2, expo-constants@57.0.24, expo-crypto@57.0.4, expo-document-picker@57.0.3, expo-file-system@57.0.7, expo-font@57.0.4, expo-glass-effect@57.0.5, expo-image-loader@57.0.1, expo-image-manipulator@57.0.22, expo-image-picker@57.0.21, expo-keep-awake@57.0.2, expo-linking@57.0.14, expo-modules-autolinking@57.0.18, expo-modules-core@57.0.26, expo-modules-jsi@57.1.3, expo-network@57.0.3, expo-secure-store@57.0.4, expo-server@57.0.3, expo-sharing@57.0.26, expo-speech@57.0.3, expo-sqlite@57.0.5, expo-status-bar@57.0.1, expo-symbols@57.0.3, expo@57.0.33
+### @expo/cli@57.0.35
+Packages (48): @expo/cli@57.0.35, @expo/config-plugins@57.0.13, @expo/config@57.0.12, @expo/devtools@57.0.1, @expo/dom-webview@57.0.1, @expo/expo-modules-macros-plugin@0.6.1, @expo/fingerprint@0.20.17, @expo/image-utils@0.11.7, @expo/inline-modules@0.1.10, @expo/json-file@11.0.1, @expo/json-file@11.2.1, @expo/local-build-cache-provider@57.0.10, @expo/log-box@57.0.5, @expo/metro-config@57.0.14, @expo/metro-file-map@57.0.5, @expo/metro-runtime@57.0.19, @expo/osascript@2.8.1, @expo/package-manager@1.14.2, @expo/plist@0.8.2, @expo/prebuild-config@57.0.21, @expo/router-server@57.0.16, babel-preset-expo@57.0.17, expo-asset@57.0.22, expo-audio@57.0.5, expo-clipboard@57.0.2, expo-constants@57.0.25, expo-crypto@57.0.4, expo-document-picker@57.0.3, expo-file-system@57.0.7, expo-font@57.0.4, expo-glass-effect@57.0.5, expo-image-loader@57.0.1, expo-image-manipulator@57.0.23, expo-image-picker@57.0.22, expo-keep-awake@57.0.2, expo-linking@57.0.14, expo-modules-autolinking@57.0.18, expo-modules-core@57.0.26, expo-modules-jsi@57.1.3, expo-network@57.0.3, expo-secure-store@57.0.4, expo-server@57.0.3, expo-sharing@57.0.27, expo-speech@57.0.3, expo-sqlite@57.0.7, expo-status-bar@57.0.1, expo-symbols@57.0.3, expo@57.0.34
 
 License: MIT
 
@@ -464,7 +435,7 @@ SOFTWARE.
 ```
 
 ### @expo/require-utils@57.0.7
-Packages (3): @expo/require-utils@57.0.7, @expo/schema-utils@57.0.3, @expo/ws-tunnel@2.0.1
+Packages (3): @expo/require-utils@57.0.7, @expo/schema-utils@57.0.3, @expo/ws-tunnel@2.1.1
 
 License: MIT
 
@@ -493,7 +464,7 @@ SOFTWARE.
 ```
 
 ### @expo/sdk-runtime-versions@1.0.0
-Packages (74): @expo/sdk-runtime-versions@1.0.0, @expo/ui@57.0.26, @napi-rs/wasm-runtime@1.2.2, @react-native/assets-registry@0.86.3, @react-native/babel-plugin-codegen@0.86.3, @react-native/babel-preset@0.86.3, @react-native/codegen@0.86.3, @react-native/community-cli-plugin@0.86.3, @react-native/debugger-shell@0.86.3, @react-native/dev-middleware@0.86.3, @react-native/gradle-plugin@0.86.3, @react-native/jest-preset@0.86.3, @react-native/js-polyfills@0.86.3, @react-native/metro-babel-transformer@0.86.3, @react-native/metro-config@0.86.3, @react-native/normalize-colors@0.74.89, @react-native/normalize-colors@0.86.3, @react-native/virtualized-lists@0.86.3, @tybys/wasm-util@0.10.3, babel-plugin-react-compiler@1.0.0, bplist-parser@0.3.1, client-only@0.0.1, emoji-regex@8.0.0, expo-router@57.0.31, hermes-compiler@250829098.0.17, imurmurhash@0.1.4, jest-pnp-resolver@1.2.3, jimp-compact@0.16.1, jsesc@3.1.0, metro-babel-transformer@0.84.4, metro-babel-transformer@0.84.5, metro-cache-key@0.84.4, metro-cache-key@0.84.5, metro-cache@0.84.4, metro-cache@0.84.5, metro-config@0.84.4, metro-config@0.84.5, metro-core@0.84.4, metro-core@0.84.5, metro-file-map@0.84.4, metro-file-map@0.84.5, metro-minify-terser@0.84.4, metro-minify-terser@0.84.5, metro-resolver@0.84.4, metro-resolver@0.84.5, metro-runtime@0.84.4, metro-runtime@0.84.5, metro-source-map@0.84.4, metro-source-map@0.84.5, metro-symbolicate@0.84.4, metro-symbolicate@0.84.5, metro-transform-plugins@0.84.4, metro-transform-plugins@0.84.5, metro-transform-worker@0.84.4, metro-transform-worker@0.84.5, metro@0.84.4, metro@0.84.5, natural-compare@1.4.0, ob1@0.84.4, ob1@0.84.5, react-devtools-core@6.1.5, react-remove-scroll-bar@2.3.8, regenerate-unicode-properties@10.2.2, regenerate@1.4.2, regexpu-core@6.4.0, regjsgen@0.8.0, server-only@0.0.1, standard-navigation@0.0.5, structured-headers@0.4.1, tr46@0.0.3, unicode-canonical-property-names-ecmascript@2.0.1, unicode-match-property-ecmascript@2.0.0, unicode-match-property-value-ecmascript@2.2.1, unicode-property-aliases-ecmascript@2.2.0
+Packages (72): @expo/sdk-runtime-versions@1.0.0, @expo/ui@57.0.26, @react-native/assets-registry@0.86.3, @react-native/babel-plugin-codegen@0.86.3, @react-native/babel-preset@0.86.3, @react-native/codegen@0.86.3, @react-native/community-cli-plugin@0.86.3, @react-native/debugger-shell@0.86.3, @react-native/dev-middleware@0.86.3, @react-native/gradle-plugin@0.86.3, @react-native/jest-preset@0.86.3, @react-native/js-polyfills@0.86.3, @react-native/metro-babel-transformer@0.86.3, @react-native/metro-config@0.86.3, @react-native/normalize-colors@0.74.89, @react-native/normalize-colors@0.86.3, @react-native/virtualized-lists@0.86.3, babel-plugin-react-compiler@1.0.0, bplist-parser@0.3.1, client-only@0.0.1, emoji-regex@8.0.0, expo-router@57.0.32, hermes-compiler@250829098.0.17, imurmurhash@0.1.4, jest-pnp-resolver@1.2.3, jimp-compact@0.16.1, jsesc@3.1.0, metro-babel-transformer@0.84.4, metro-babel-transformer@0.84.5, metro-cache-key@0.84.4, metro-cache-key@0.84.5, metro-cache@0.84.4, metro-cache@0.84.5, metro-config@0.84.4, metro-config@0.84.5, metro-core@0.84.4, metro-core@0.84.5, metro-file-map@0.84.4, metro-file-map@0.84.5, metro-minify-terser@0.84.4, metro-minify-terser@0.84.5, metro-resolver@0.84.4, metro-resolver@0.84.5, metro-runtime@0.84.4, metro-runtime@0.84.5, metro-source-map@0.84.4, metro-source-map@0.84.5, metro-symbolicate@0.84.4, metro-symbolicate@0.84.5, metro-transform-plugins@0.84.4, metro-transform-plugins@0.84.5, metro-transform-worker@0.84.4, metro-transform-worker@0.84.5, metro@0.84.4, metro@0.84.5, natural-compare@1.4.0, ob1@0.84.4, ob1@0.84.5, react-devtools-core@6.1.5, react-remove-scroll-bar@2.3.8, regenerate-unicode-properties@10.2.2, regenerate@1.4.2, regexpu-core@6.4.0, regjsgen@0.8.0, server-only@0.0.1, standard-navigation@0.0.5, structured-headers@0.4.1, tr46@0.0.3, unicode-canonical-property-names-ecmascript@2.0.1, unicode-match-property-ecmascript@2.0.0, unicode-match-property-value-ecmascript@2.2.1, unicode-property-aliases-ecmascript@2.2.0
 
 License: MIT
 
@@ -1139,6 +1110,36 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+### 2g@1.0.1
+Packages (4): 2g@1.0.1, dnssd-advertise@1.1.6, multitars@1.0.3, toqr@0.1.1
+
+License: MIT
+
+```text
+MIT License
+
+Copyright (c) Phil Pluckthun,
+Copyright (c) 650 Industries, Inc. (aka Expo),
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### abort-controller@3.0.0
 License: MIT
 
@@ -1254,8 +1255,8 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### agent-cli-detector@0.1.7
-Packages (2): agent-cli-detector@0.1.7, sandbox-cli-detector@0.2.0
+### agent-cli-detector@0.1.8
+Packages (2): agent-cli-detector@0.1.8, sandbox-cli-detector@0.2.0
 
 License: MIT
 
@@ -4147,36 +4148,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### dnssd-advertise@1.1.6
-Packages (3): dnssd-advertise@1.1.6, multitars@1.0.2, toqr@0.1.1
-
-License: MIT
-
-```text
-MIT License
-
-Copyright (c) Phil Pluckthun,
-Copyright (c) 650 Industries, Inc. (aka Expo),
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ### dom-serializer@2.0.0
 License: MIT
 
@@ -4815,7 +4786,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### fetch-nodeshim@0.4.10
+### fetch-nodeshim@0.4.11
 License: MIT
 
 ```text
@@ -7365,7 +7336,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### node-forge@1.4.3
+### node-forge@1.4.4
 License: (BSD-3-Clause OR GPL-2.0)
 
 ```text
@@ -8135,7 +8106,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### postcss@8.5.33
+### postcss@8.5.34
 License: MIT
 
 ```text
