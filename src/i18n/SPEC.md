@@ -66,8 +66,8 @@ initial default, but must not permanently couple those settings.
   the session loop is enabled; length, tone, and voice remain unlabelled values
   separated by middle dots.
 - Activity captions preserve the supplied capitalization. Provider verbs
-  follow the icon and are spoken after the provider name. Waiting for the
-  response uses the app's voice.
+  follow the icon and are spoken after the provider name. While waiting for reply text,
+  the caption uses the provider verb “thinks”.
 - Interpolation placeholders and plural/select shapes must remain consistent
   across locales.
 - Product spelling remains “Mr Broccoli” in every locale unless a deliberate

@@ -258,20 +258,16 @@ describe("MainScreenVoiceStage composer", () => {
       for (const [phase, label, provider] of [
         ["thinking-briefly", "receives", "openai"],
         ["searching", "searches online", "gemini"],
-        ["thinking", "receive", null],
+        ["thinking", "thinks", "anthropic"],
         ["thinking", "responds", "anthropic"],
       ] as const) {
         screen.rerender(
           <MainScreenVoiceStage {...props} isActive visualPhase={phase} activity={{ label, provider }} />,
         );
         const caption = screen.getByTestId("orb-activity");
-        expect(caption.props.accessibilityLabel).toBe(
-          provider ? `${PROVIDER_LABELS[provider]} ${label}` : label,
-        );
-        if (provider) {
-          expect(within(caption).getByTestId(`provider-icon-${provider}`, hiddenIconQuery))
-            .toBeTruthy();
-        }
+        expect(caption.props.accessibilityLabel).toBe(`${PROVIDER_LABELS[provider]} ${label}`);
+        expect(within(caption).getByTestId(`provider-icon-${provider}`, hiddenIconQuery))
+          .toBeTruthy();
       }
       announce.mockClear();
       for (const [phase, label] of [

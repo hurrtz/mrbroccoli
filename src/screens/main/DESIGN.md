@@ -251,8 +251,8 @@ even after the network pipeline returns to idle.
 
 The activity line puts the responsible provider first in the locale's reading
 order. Transcription uses the captured speech-input route, search uses its own
-provider, and prompt receipt and streaming use the reply or active Council
-provider. The intervening wait belongs to the app. Speech transfers identify
+provider, and prompt receipt, thinking and streaming use the reply or active
+Council provider. Speech transfers identify
 the provider that receives text and returns audio. Native synthesis and cached
 audio use the local preparation and playback states. The recording timer is
 available on the button as a screen-reader value.

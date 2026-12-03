@@ -10,6 +10,9 @@ the complete Play Store translations are kept in a dedicated file under
 
 ## Unreleased
 
+- The voice and text captions now show the reply provider’s icon with “thinks”
+  while waiting for the first reply text.
+
 ## 4.3.0 - 2026-11-21
 
 - Mr Broccoli now asks before sharing with a new AI or speech provider and

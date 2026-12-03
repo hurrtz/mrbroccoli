@@ -40,9 +40,10 @@ export function getOrbActivity({
     case "thinking-briefly":
       return { label: t("orbReceivingPrompt"), provider: replyProvider };
     case "thinking":
-      return streaming
-        ? { label: t("orbAnswering"), provider: replyProvider }
-        : { label: t("orbReceivingReply") };
+      return {
+        label: t(streaming ? "orbAnswering" : "orbThinking"),
+        provider: replyProvider,
+      };
     case "synthesizing":
       if (speechOutputProvider && speechTransfer) {
         return {

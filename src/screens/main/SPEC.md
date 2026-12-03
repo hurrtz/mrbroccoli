@@ -178,9 +178,9 @@ receive already-derived state and callbacks.
   monospaced caption is twice the size of the control captions below and scales
   with the user's text size. Its distance from the ring
   mirrors the lower control row when the stage has room. The actor's icon
-  precedes transcription, prompt receipt, web search, streamed answers, and
-  both directions of speech transfer. On-device transcription uses the device
-  glyph. Ready, listening, waiting for a reply, speech preparation, playback
+  precedes transcription, prompt receipt, web search, thinking, streamed answers,
+  and both directions of speech transfer. On-device transcription uses the device
+  glyph. Ready, listening, speech preparation, playback
   and pause use the app's own voice. The caption preserves localized casing.
   During recording, the button exposes the time left as its accessibility
   value. Screen readers announce changes of activity.

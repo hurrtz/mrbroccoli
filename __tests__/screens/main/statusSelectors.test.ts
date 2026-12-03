@@ -15,7 +15,7 @@ describe("home activity captions", () => {
     { phase: "transcribing", actor: "elevenlabs", de: "transkribiert", en: "transcribes" },
     { phase: "thinking-briefly", actor: "anthropic", de: "empfängt", en: "receives" },
     { phase: "searching", actor: "gemini", de: "sucht online", en: "searches online" },
-    { phase: "thinking", de: "empfange", en: "receive" },
+    { phase: "thinking", actor: "anthropic", de: "denkt nach", en: "thinks" },
     {
       phase: "thinking", details: { streaming: true }, actor: "anthropic",
       de: "antwortet", en: "responds",
